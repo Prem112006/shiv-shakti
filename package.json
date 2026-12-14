@@ -1,0 +1,12 @@
+{
+  "name": "shiv-shakti-enterprise",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Run both Shiv Shakti Enterprise frontend and backend simultaneously",
+  "scripts": {
+    "dev": "npm --prefix backend run dev",
+    "start": "npm --prefix backend start",
+    "install:backend": "npm --prefix backend install"
+  }
+}

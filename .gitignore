@@ -1,0 +1,15 @@
+# Dependencies
+node_modules/
+
+# Environment secrets (keep .env.example)
+.env
+.env.*
+!.env.example
+
+# Runtime data & logs
+backend/data/
+*.log
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
