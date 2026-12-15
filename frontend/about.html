@@ -28,11 +28,11 @@
     <link rel="icon" type="image/png" href="assets/icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon.png" />
 
-    <!-- Google Fonts: Playfair Display + Inter -->
+    <!-- Google Fonts: Playfair Display (Headings) + Maven Pro (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
 
@@ -103,7 +103,7 @@
       </div>
     </header>
     <main>
-      <section class="page-header bg-wood-grain-light">
+      <section class="page-header has-bg-image" style="--page-bg-image: url('https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=1600&q=80');">
         <div class="container">
           <p class="eyebrow">Our Story &amp; Craftsmanship</p>
           <h1 class="page-title">About Shiv Shakti Enterprise</h1>
@@ -143,10 +143,29 @@
           </div>
 
           <div class="fade-up">
-            <a href="project-detail.html?id=proj-botanical-accent-suite" style="display:block;position:relative;border-radius:1rem;overflow:hidden;border:1px solid rgba(183,121,31,0.25);box-shadow:var(--shadow-xl);" aria-label="View Heritage Green & Tan Living Accent project details">
-              <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1200&q=85" alt="Custom residential living room furniture and bespoke woodwork crafted by Shiv Shakti Enterprise" style="width:100%;height:440px;object-fit:cover;" />
-              <span class="photo-link-hint">View Project Details →</span>
-            </a>
+            <div class="ba-wrap" data-ba-wrap>
+              <div class="ba-slider ba-detail" data-ba-slider style="--ba-pos: 50%;">
+                <img class="ba-img ba-img-after" src="assets/work/bedroom-after.jpg" alt="Completed residential master bedroom furniture crafted by Shiv Shakti Enterprise" />
+                <div class="ba-before-layer">
+                  <img class="ba-img ba-img-before" src="assets/work/bedroom-before.jpg" alt="Empty bare apartment bedroom before custom furniture installation" />
+                </div>
+                <span class="ba-label ba-label-before">Before</span>
+                <span class="ba-label ba-label-after">After</span>
+                <div class="ba-divider" aria-hidden="true"><span class="ba-handle">⇄</span></div>
+                <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Compare before carpentry and after completed living room" />
+              </div>
+              <div class="ba-controls ba-controls-detail">
+                <span class="ba-hint-text">Before Carpentry ↔ After Finish</span>
+                <div class="ba-preset-group" role="group" aria-label="About transformation presets">
+                  <button type="button" class="ba-preset-btn" data-ba-preset="100">Before</button>
+                  <button type="button" class="ba-preset-btn is-active" data-ba-preset="50">Split</button>
+                  <button type="button" class="ba-preset-btn" data-ba-preset="0">After</button>
+                </div>
+              </div>
+            </div>
+            <div style="margin-top:0.85rem;text-align:right;">
+              <a href="project-detail.html?id=proj-botanical-accent-suite" style="font-size:0.875rem;font-weight:600;color:#8A5A14;">View Full Project Details →</a>
+            </div>
           </div>
         </div>
       </section>

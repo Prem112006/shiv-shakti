@@ -28,11 +28,11 @@
     <link rel="icon" type="image/png" href="assets/icon.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-icon.png" />
 
-    <!-- Google Fonts: Playfair Display + Inter -->
+    <!-- Google Fonts: Playfair Display (Headings) + Maven Pro (Body) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Maven+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
       rel="stylesheet"
     />
 
@@ -103,7 +103,7 @@
       </div>
     </header>
     <main>
-      <section class="page-header bg-wood-grain-light">
+      <section class="page-header has-bg-image" style="--page-bg-image: url('https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=1600&q=80');">
         <div class="container">
           <p class="eyebrow">Completed Work</p>
           <h1 class="page-title">Our Projects Portfolio</h1>
@@ -175,15 +175,34 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
         </button>
 
-        <div class="lightbox-media">
-          <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Project preview" data-lb-img />
-          <button type="button" class="lightbox-arrow is-prev" data-lb-prev aria-label="Previous project">
+        <div class="lightbox-media" data-ba-wrap style="display:flex;flex-direction:column;">
+          <div class="ba-slider ba-lightbox" data-ba-slider style="--ba-pos: 50%;flex:1;">
+            <img class="ba-img ba-img-after" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Project preview" data-lb-img />
+            <div class="ba-before-layer">
+              <img class="ba-img ba-img-before" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="Before stage preview" data-lb-before-img />
+            </div>
+            <span class="ba-label ba-label-before" style="bottom:2.2rem;">Before</span>
+            <span class="ba-label ba-label-after" style="bottom:2.2rem;">After</span>
+            <div class="ba-divider" aria-hidden="true">
+              <span class="ba-handle">⇄</span>
+            </div>
+            <input type="range" class="ba-range" min="0" max="100" value="50" aria-label="Slide to compare before and after project photo" />
+          </div>
+          <div class="ba-controls">
+            <span class="ba-hint-text">Drag Before / After</span>
+            <div class="ba-preset-group" role="group" aria-label="Lightbox comparison view presets">
+              <button type="button" class="ba-preset-btn" data-ba-preset="100">Before</button>
+              <button type="button" class="ba-preset-btn is-active" data-ba-preset="50">Split</button>
+              <button type="button" class="ba-preset-btn" data-ba-preset="0">After</button>
+            </div>
+          </div>
+          <button type="button" class="lightbox-arrow is-prev" data-lb-prev aria-label="Previous project" style="z-index:8;">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
-          <button type="button" class="lightbox-arrow is-next" data-lb-next aria-label="Next project">
+          <button type="button" class="lightbox-arrow is-next" data-lb-next aria-label="Next project" style="z-index:8;">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
           </button>
-          <div class="lightbox-counter" data-lb-counter>1 / 12</div>
+          <div class="lightbox-counter" data-lb-counter style="z-index:8;bottom:2.85rem;">1 / 12</div>
         </div>
 
         <div class="lightbox-content">

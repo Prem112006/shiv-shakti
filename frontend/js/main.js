@@ -84,7 +84,7 @@ function initHeader() {
 }
 
 /* --------------------------------------------------------------------------
-   2. Scroll Reveal Animations (respects prefers-reduced-motion)
+   2. Scroll Reveal & Animated Stats Count-Up (respects prefers-reduced-motion)
    -------------------------------------------------------------------------- */
 function initScrollReveal() {
   const items = document.querySelectorAll(".fade-up");
@@ -98,6 +98,17 @@ function initScrollReveal() {
     return;
   }
 
+  // Apply gentle stagger delay for sibling cards in the same grid
+  items.forEach((el) => {
+    const parent = el.parentElement;
+    if (parent) {
+      const idx = Array.from(parent.children).indexOf(el);
+      if (idx > 0 && idx < 8) {
+        el.style.transitionDelay = `${idx * 70}ms`;
+      }
+    }
+  });
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -107,14 +118,14 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1 }
   );
 
   items.forEach((el) => observer.observe(el));
 }
 
 /* --------------------------------------------------------------------------
-   3. Home Page: Stats, Featured Projects, Process, Testimonials Slider
+   3. Home Page: Stats (Count-Up), Featured Projects, Process, Testimonials
    -------------------------------------------------------------------------- */
 function renderStats() {
   const host = document.getElementById("stats-grid");
@@ -122,10 +133,50 @@ function renderStats() {
   host.innerHTML = STATS.map(
     (s) => `
       <div class="stat-card fade-up">
-        <p class="stat-value">${escapeHtml(s.value)}</p>
+        <p class="stat-value" data-count-target="${escapeHtml(s.value)}">${escapeHtml(
+      s.value
+    )}</p>
         <p class="stat-label">${escapeHtml(s.label)}</p>
       </div>`
   ).join("");
+
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) return;
+
+  const counters = host.querySelectorAll("[data-count-target]");
+  const animateCount = (el) => {
+    const raw = el.dataset.countTarget || "";
+    const match = raw.match(/^(\d+)(.*)$/);
+    if (!match) return;
+    const target = Number(match[1]);
+    const suffix = match[2] || "";
+    const duration = 1100;
+    const start = performance.now();
+
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = `${Math.round(target * eased)}${suffix}`;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const statObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          animateCount(entry.target);
+          statObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.35 }
+  );
+
+  counters.forEach((c) => statObserver.observe(c));
 }
 
 function renderProcessSteps(hostId) {
@@ -199,11 +250,169 @@ function initTestimonialsSlider() {
     render();
   });
 
+  // Gentle auto-advance every 6 seconds (pauses on hover, respects reduced motion)
+  const prefersReduced = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
+  if (!prefersReduced) {
+    let paused = false;
+    box.addEventListener("mouseenter", () => {
+      paused = true;
+    });
+    box.addEventListener("mouseleave", () => {
+      paused = false;
+    });
+    setInterval(() => {
+      if (!paused) {
+        index = (index + 1) % TESTIMONIALS.length;
+        render();
+      }
+    }, 6000);
+  }
+
   render();
 }
 
 /* --------------------------------------------------------------------------
-   4. Services Page Rendering
+   Before / After Interactive Comparison Component
+   -------------------------------------------------------------------------- */
+function buildBeforeAfterHtml({
+  afterImage,
+  afterAlt,
+  beforeImage,
+  beforeAlt,
+  sizeClass = "",
+  overlayHtml = "",
+  controlsClass = "",
+  labelText = "Slide Before / After",
+  detailUrl = "",
+}) {
+  // If no pixel-aligned Before image exists for this variant, render a clean single-photo showcase
+  if (!beforeImage) {
+    const isTall = sizeClass.includes("ba-tall");
+    const isDetail = sizeClass.includes("ba-detail");
+    if (isDetail) {
+      return `
+        <div class="detail-photo-frame">
+          <img src="${escapeHtml(afterImage)}" alt="${escapeHtml(afterAlt)}" />
+        </div>`;
+    }
+    const mediaCls = isTall ? "card-media card-media-tall" : "card-media";
+    const mediaTag = detailUrl
+      ? `<a href="${escapeHtml(detailUrl)}" class="${mediaCls}" aria-label="View details for ${escapeHtml(
+          afterAlt
+        )}">`
+      : `<div class="${mediaCls}">`;
+    const mediaClose = detailUrl ? `</a>` : `</div>`;
+    return `
+      ${mediaTag}
+        <img src="${escapeHtml(afterImage)}" alt="${escapeHtml(afterAlt)}" />
+        <div class="card-media-overlay" aria-hidden="true"></div>
+        ${overlayHtml}
+      ${mediaClose}
+      <div class="ba-controls" style="justify-content:space-between;">
+        <span class="ba-hint-text">Completed Original Design</span>
+        <span style="font-size:0.72rem;font-weight:600;color:#8A5A14;">Finished Project</span>
+      </div>`;
+  }
+
+  return `
+    <div class="ba-wrap" data-ba-wrap>
+      <div class="ba-slider ${sizeClass}" data-ba-slider style="--ba-pos: 50%;">
+        <img class="ba-img ba-img-after" src="${escapeHtml(afterImage)}" alt="${escapeHtml(
+    afterAlt
+  )}" />
+        <div class="ba-before-layer">
+          <img class="ba-img ba-img-before" src="${escapeHtml(beforeImage)}" alt="${escapeHtml(
+    beforeAlt || `Before stage: ${afterAlt}`
+  )}" />
+        </div>
+        <span class="ba-label ba-label-before">Before</span>
+        <span class="ba-label ba-label-after">After</span>
+        ${overlayHtml}
+        <div class="ba-divider" aria-hidden="true">
+          <span class="ba-handle">⇄</span>
+        </div>
+        <input
+          type="range"
+          class="ba-range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Slide to compare before and after: ${escapeHtml(afterAlt)}"
+        />
+      </div>
+      <div class="ba-controls ${controlsClass}">
+        <span class="ba-hint-text">${escapeHtml(labelText)}</span>
+        <div class="ba-preset-group" role="group" aria-label="Comparison view presets">
+          <button type="button" class="ba-preset-btn" data-ba-preset="100">Before</button>
+          <button type="button" class="ba-preset-btn is-active" data-ba-preset="50">Split</button>
+          <button type="button" class="ba-preset-btn" data-ba-preset="0">After</button>
+        </div>
+      </div>
+    </div>`;
+}
+
+function initBeforeAfterSliders(root = document) {
+  const wraps = root.querySelectorAll("[data-ba-wrap]");
+  if (!wraps.length) return;
+
+  const setSliderPos = (wrap, val, animate = false) => {
+    const slider = wrap.querySelector("[data-ba-slider]");
+    const range = wrap.querySelector(".ba-range");
+    if (!slider) return;
+    slider.classList.toggle("is-preset-transition", animate);
+    const clamped = Math.max(0, Math.min(100, Number(val)));
+    slider.style.setProperty("--ba-pos", `${clamped}%`);
+    if (range) range.value = String(clamped);
+
+    wrap.querySelectorAll("[data-ba-preset]").forEach((btn) => {
+      const target = Number(btn.dataset.baPreset);
+      btn.classList.toggle("is-active", Math.abs(target - clamped) <= 2);
+    });
+  };
+
+  wraps.forEach((wrap) => {
+    if (wrap.dataset.baBound === "true") return;
+    wrap.dataset.baBound = "true";
+
+    const range = wrap.querySelector(".ba-range");
+
+    range?.addEventListener("input", (e) => {
+      setSliderPos(wrap, e.target.value, false);
+    });
+
+    wrap.querySelectorAll("[data-ba-preset]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        setSliderPos(wrap, btn.dataset.baPreset, true);
+      });
+    });
+  });
+}
+
+function initHeroBeforeAfter() {
+  const hero = document.getElementById("home-hero");
+  const btn = document.getElementById("hero-ba-toggle");
+  if (!hero || !btn) return;
+  const label = btn.querySelector("[data-hero-ba-label]");
+  let showingBefore = false;
+
+  btn.addEventListener("click", () => {
+    showingBefore = !showingBefore;
+    hero.classList.toggle("is-showing-before", showingBefore);
+    btn.setAttribute("aria-pressed", String(showingBefore));
+    if (label) {
+      label.textContent = showingBefore
+        ? "Showing: Before (Bare Room) — Click for After"
+        : "Preview: Before & After Transformation";
+    }
+  });
+}
+
+/* --------------------------------------------------------------------------
+   4. Services Page Rendering (with Before / After Slider on every card)
    -------------------------------------------------------------------------- */
 function renderServiceCards() {
   const resGrid = document.getElementById("residential-services-grid");
@@ -213,14 +422,21 @@ function renderServiceCards() {
   const makeCard = (s) => {
     const detailUrl = `service-detail.html?id=${encodeURIComponent(s.id)}`;
     const waHref = buildWhatsAppUrl(`Hello, I'm interested in ${s.name}.`);
+    const sliderHtml = buildBeforeAfterHtml({
+      afterImage: s.image,
+      afterAlt: s.imageAlt,
+      beforeImage: s.beforeImage,
+      beforeAlt: s.beforeAlt,
+      detailUrl,
+      overlayHtml: `<span class="card-badge" style="z-index:3;">${escapeHtml(
+        s.category
+      )}</span>`,
+      labelText: "Drag Before / After",
+    });
+
     return `
       <article class="card card-hover fade-up">
-        <a href="${detailUrl}" class="card-media" aria-label="View details for ${escapeHtml(s.name)}">
-          <img src="${escapeHtml(s.image)}" alt="${escapeHtml(s.imageAlt)}" loading="lazy" />
-          <div class="card-media-overlay" aria-hidden="true"></div>
-          <span class="card-badge">${escapeHtml(s.category)}</span>
-          <span class="photo-link-hint">View Details →</span>
-        </a>
+        ${sliderHtml}
         <div class="card-body">
           <div>
             <h3 class="card-title">
@@ -230,7 +446,7 @@ function renderServiceCards() {
           </div>
           <div style="display:grid;gap:0.55rem;">
             <a href="${detailUrl}" style="font-size:0.84rem;font-weight:600;color:#8A5A14;display:inline-flex;align-items:center;gap:0.25rem;min-height:32px;">
-              <span>Materials, Specs &amp; More Info →</span>
+              <span>Materials, Specs &amp; Full Info →</span>
             </a>
             <a
               href="${waHref}"
@@ -250,16 +466,18 @@ function renderServiceCards() {
     resGrid.innerHTML = SERVICES.filter((s) => s.category === "Residential")
       .map(makeCard)
       .join("");
+    initBeforeAfterSliders(resGrid);
   }
   if (comGrid) {
     comGrid.innerHTML = SERVICES.filter((s) => s.category === "Commercial")
       .map(makeCard)
       .join("");
+    initBeforeAfterSliders(comGrid);
   }
 }
 
 /* --------------------------------------------------------------------------
-   5. Lightbox & Projects Gallery (Home Featured + /projects Page)
+   5. Lightbox & Projects Gallery (with Before / After Sliders)
    -------------------------------------------------------------------------- */
 function createLightboxController() {
   const backdrop = document.getElementById("project-lightbox");
@@ -269,6 +487,8 @@ function createLightboxController() {
   const prevBtn = backdrop.querySelector("[data-lb-prev]");
   const nextBtn = backdrop.querySelector("[data-lb-next]");
   const imgEl = backdrop.querySelector("[data-lb-img]");
+  const beforeImgEl = backdrop.querySelector("[data-lb-before-img]");
+  const lbWrap = backdrop.querySelector("[data-ba-wrap]");
   const catEl = backdrop.querySelector("[data-lb-cat]");
   const subEl = backdrop.querySelector("[data-lb-sub]");
   const titleEl = backdrop.querySelector("[data-lb-title]");
@@ -288,6 +508,21 @@ function createLightboxController() {
     const p = items[activeIndex];
     imgEl.src = p.image;
     imgEl.alt = p.imageAlt;
+    if (beforeImgEl) {
+      beforeImgEl.src = p.beforeImage || p.image;
+      beforeImgEl.alt = p.beforeAlt || `Before stage: ${p.title}`;
+    }
+    if (lbWrap) {
+      const slider = lbWrap.querySelector("[data-ba-slider]");
+      const range = lbWrap.querySelector(".ba-range");
+      const hasBefore = Boolean(p.beforeImage);
+      lbWrap.classList.toggle("is-single-photo", !hasBefore);
+      if (slider) {
+        slider.classList.toggle("is-single-photo", !hasBefore);
+        slider.style.setProperty("--ba-pos", "50%");
+      }
+      if (range) range.value = "50";
+    }
     catEl.textContent = p.category;
     subEl.textContent = p.subType;
     titleEl.textContent = p.title;
@@ -356,32 +591,41 @@ function initProjectsAndFeatured(lightbox) {
   if (featuredHost) {
     const featured = PROJECTS.filter((p) => p.featured).slice(0, 6);
     featuredHost.innerHTML = featured
-      .map(
-        (p, idx) => `
+      .map((p, idx) => {
+        const detailUrl = `project-detail.html?id=${encodeURIComponent(p.id)}`;
+        const sliderHtml = buildBeforeAfterHtml({
+          afterImage: p.image,
+          afterAlt: p.imageAlt,
+          beforeImage: p.beforeImage,
+          beforeAlt: p.beforeAlt,
+          overlayHtml: `
+            <span class="card-badge" style="z-index:3;">${escapeHtml(p.category)}</span>
+            <button type="button" class="project-expand-badge" style="border:none;cursor:pointer;z-index:6;bottom:2.6rem;" aria-label="Quick preview ${escapeHtml(
+              p.title
+            )}" data-featured-zoom="${idx}">${ICONS.expand}</button>`,
+          labelText: "Before / After Work",
+        });
+
+        return `
         <article class="card card-hover fade-up">
-          <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="card-media" aria-label="View details for ${escapeHtml(p.title)}">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" loading="lazy" />
-            <div class="card-media-overlay" aria-hidden="true"></div>
-            <span class="card-badge">${escapeHtml(p.category)}</span>
-            <span class="photo-link-hint">View Project →</span>
-            <button type="button" class="project-expand-badge" style="border:none;cursor:pointer;" aria-label="Quick preview ${escapeHtml(p.title)}" data-featured-zoom="${idx}">${ICONS.expand}</button>
-          </a>
+          ${sliderHtml}
           <div class="card-body">
             <div>
               <p style="font-size:0.75rem;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#B7791F;">
                 ${escapeHtml(p.subType)}
               </p>
               <h3 class="card-title" style="margin-top:0.25rem;">
-                <a href="project-detail.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a>
+                <a href="${detailUrl}">${escapeHtml(p.title)}</a>
               </h3>
               <p class="card-text line-clamp-2">${escapeHtml(p.description)}</p>
             </div>
-            <a href="project-detail.html?id=${encodeURIComponent(p.id)}" style="font-size:0.84rem;font-weight:600;color:#8A5A14;">View Full Details →</a>
+            <a href="${detailUrl}" style="font-size:0.84rem;font-weight:600;color:#8A5A14;">View Full Details →</a>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
 
+    initBeforeAfterSliders(featuredHost);
     featuredHost.querySelectorAll("[data-featured-zoom]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -465,7 +709,7 @@ function initProjectsAndFeatured(lightbox) {
       galleryHost.className = "";
       galleryHost.innerHTML = `
         <div style="text-align:center;padding:3.5rem 1.5rem;border-radius:1rem;background:rgba(241,232,216,0.65);border:1px solid rgba(183,121,31,0.22);">
-          <p class="font-heading" style="font-size:1.35rem;font-weight:600;color:#1F1A17;">
+          <p class="font-heading" style="font-size:1.35rem;font-weight:500;color:#1F1A17;">
             No projects match that exact filter combination.
           </p>
           <button type="button" id="reset-project-filters" class="btn btn-gold" style="margin-top:1rem;">
@@ -484,38 +728,51 @@ function initProjectsAndFeatured(lightbox) {
 
     galleryHost.className = "grid-3";
     galleryHost.innerHTML = filtered
-      .map(
-        (p, idx) => `
-        <article class="card card-hover">
-          <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="card-media card-media-tall" aria-label="View full details for ${escapeHtml(p.title)}">
-            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" loading="lazy" />
-            <div class="card-media-overlay" aria-hidden="true"></div>
-            <span class="card-badge">${escapeHtml(p.category)}</span>
-            <span class="card-badge card-badge-dark" style="left:auto;right:0.75rem;">${escapeHtml(
+      .map((p, idx) => {
+        const detailUrl = `project-detail.html?id=${encodeURIComponent(p.id)}`;
+        const sliderHtml = buildBeforeAfterHtml({
+          afterImage: p.image,
+          afterAlt: p.imageAlt,
+          beforeImage: p.beforeImage,
+          beforeAlt: p.beforeAlt,
+          sizeClass: "ba-tall",
+          detailUrl,
+          overlayHtml: `
+            <span class="card-badge" style="z-index:3;">${escapeHtml(p.category)}</span>
+            <span class="card-badge card-badge-dark" style="left:auto;right:0.75rem;z-index:3;">${escapeHtml(
               p.subType
             )}</span>
-            <span class="photo-link-hint">Open Project Page →</span>
-            <button type="button" class="project-expand-badge" style="border:none;cursor:pointer;" aria-label="Quick zoom ${escapeHtml(p.title)}" data-proj-zoom="${idx}">${ICONS.expand}</button>
-          </a>
+            <button type="button" class="project-expand-badge" style="border:none;cursor:pointer;z-index:6;bottom:${
+              p.beforeImage ? "2.6rem" : "0.75rem"
+            };" aria-label="Quick zoom ${escapeHtml(
+              p.title
+            )}" data-proj-zoom="${idx}">${ICONS.expand}</button>`,
+          labelText: "Before / After Work",
+        });
+
+        return `
+        <article class="card card-hover">
+          ${sliderHtml}
           <div class="card-body">
             <div>
               <h3 class="card-title">
-                <a href="project-detail.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a>
+                <a href="${detailUrl}">${escapeHtml(p.title)}</a>
               </h3>
               <p class="card-text line-clamp-2">${escapeHtml(p.description)}</p>
             </div>
-            <a href="project-detail.html?id=${encodeURIComponent(p.id)}" style="padding-top:0.65rem;border-top:1px solid rgba(183,121,31,0.16);display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;color:rgba(31,26,23,0.68);">
+            <a href="${detailUrl}" style="padding-top:0.65rem;border-top:1px solid rgba(183,121,31,0.16);display:flex;align-items:center;justify-content:space-between;font-size:0.78rem;color:rgba(31,26,23,0.68);">
               <span style="display:inline-flex;align-items:center;gap:0.35rem;">
                 ${ICONS.pin}
                 <span>${escapeHtml(p.location)}</span>
               </span>
-              <span style="font-weight:600;color:#8A5A14;">View Details →</span>
+              <span style="font-weight:600;color:#8A5A14;">View Full Details →</span>
             </a>
           </div>
-        </article>`
-      )
+        </article>`;
+      })
       .join("");
 
+    initBeforeAfterSliders(galleryHost);
     galleryHost.querySelectorAll("[data-proj-zoom]").forEach((btn) => {
       btn.addEventListener("click", (e) => {
         e.preventDefault();
@@ -842,7 +1099,9 @@ function initServiceDetailPage() {
 
   const relatedProjects = PROJECTS.filter(
     (p) => p.category === service.category
-  ).slice(0, 3);
+  )
+    .sort((a, b) => Number(b.image === service.image) - Number(a.image === service.image))
+    .slice(0, 3);
 
   const waHref = buildWhatsAppUrl(
     `Hello ${SITE_CONFIG.brandName}, I would like extra details and a quote for ${service.name}.`
@@ -861,8 +1120,16 @@ function initServiceDetailPage() {
     </nav>
 
     <div class="detail-hero-grid">
-      <div class="detail-photo-frame">
-        <img src="${escapeHtml(service.image)}" alt="${escapeHtml(service.imageAlt)}" />
+      <div>
+        ${buildBeforeAfterHtml({
+          afterImage: service.image,
+          afterAlt: service.imageAlt,
+          beforeImage: service.beforeImage,
+          beforeAlt: service.beforeAlt,
+          sizeClass: "ba-detail",
+          controlsClass: "ba-controls-detail",
+          labelText: "Before (Bare Space) ↔ After (Completed Work)",
+        })}
       </div>
 
       <div>
@@ -947,23 +1214,29 @@ function initServiceDetailPage() {
       </div>
       <div class="grid-3">
         ${relatedProjects
-          .map(
-            (p) => `
+          .map((p) => {
+            const relSlider = buildBeforeAfterHtml({
+              afterImage: p.image,
+              afterAlt: p.imageAlt,
+              beforeImage: p.beforeImage,
+              beforeAlt: p.beforeAlt,
+              overlayHtml: `<span class="card-badge" style="z-index:3;">${escapeHtml(
+                p.subType
+              )}</span>`,
+              labelText: "Before / After",
+            });
+            return `
           <article class="card card-hover">
-            <a href="project-detail.html?id=${encodeURIComponent(p.id)}" class="card-media">
-              <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.imageAlt)}" loading="lazy" />
-              <div class="card-media-overlay" aria-hidden="true"></div>
-              <span class="card-badge">${escapeHtml(p.subType)}</span>
-              <span class="photo-link-hint">View Project →</span>
-            </a>
+            ${relSlider}
             <div class="card-body">
               <h3 class="card-title">
                 <a href="project-detail.html?id=${encodeURIComponent(p.id)}">${escapeHtml(p.title)}</a>
               </h3>
               <p class="card-text line-clamp-2">${escapeHtml(p.description)}</p>
+              <a href="project-detail.html?id=${encodeURIComponent(p.id)}" style="font-size:0.84rem;font-weight:600;color:#8A5A14;">View Project Details →</a>
             </div>
-          </article>`
-          )
+          </article>`;
+          })
           .join("")}
       </div>
     </div>
@@ -1001,10 +1274,6 @@ function initProjectDetailPage() {
 
   const prevProj = PROJECTS[(projIdx - 1 + PROJECTS.length) % PROJECTS.length];
   const nextProj = PROJECTS[(projIdx + 1) % PROJECTS.length];
-  const galleryImages =
-    Array.isArray(project.gallery) && project.gallery.length
-      ? project.gallery
-      : [project.image];
 
   const waHref = buildWhatsAppUrl(
     `Hello ${SITE_CONFIG.brandName}, I viewed your project "${project.title}" and would like a quote for a similar setup.`
@@ -1022,28 +1291,38 @@ function initProjectDetailPage() {
 
     <div class="detail-hero-grid">
       <div>
-        <div class="detail-photo-frame">
-          <img id="project-main-photo" src="${escapeHtml(galleryImages[0])}" alt="${escapeHtml(
-            project.imageAlt
-          )}" />
-        </div>
+        ${buildBeforeAfterHtml({
+          afterImage: project.image,
+          afterAlt: project.imageAlt,
+          beforeImage: project.beforeImage,
+          beforeAlt: project.beforeAlt,
+          sizeClass: "ba-detail",
+          controlsClass: "ba-controls-detail",
+          labelText: "Before (Bare Space) ↔ After (Completed Work)",
+        })}
         ${
-          galleryImages.length > 1
-            ? `<div class="detail-gallery-grid" role="group" aria-label="Project photo angles">
-                ${galleryImages
-                  .map(
-                    (src, idx) => `
-                  <button type="button" class="detail-gallery-thumb ${
-                    idx === 0 ? "is-active" : ""
-                  }" data-gallery-src="${escapeHtml(src)}" aria-label="View photo ${
-                      idx + 1
-                    } of ${escapeHtml(project.title)}">
-                    <img src="${escapeHtml(src)}" alt="${escapeHtml(project.title)} view ${
-                      idx + 1
-                    }" loading="lazy" />
-                  </button>`
-                  )
-                  .join("")}
+          project.beforeImage
+            ? `<div class="detail-gallery-grid" role="group" aria-label="Before and after views for ${escapeHtml(
+                project.title
+              )}">
+                <button type="button" class="detail-gallery-thumb" data-detail-preset="100" aria-label="View Before bare site photo">
+                  <img src="${escapeHtml(project.beforeImage)}" alt="${escapeHtml(
+                project.beforeAlt || project.title
+              )}" />
+                  <span class="detail-thumb-caption">Before · Bare Site</span>
+                </button>
+                <button type="button" class="detail-gallery-thumb is-active" data-detail-preset="50" aria-label="View 50/50 split comparison">
+                  <img src="${escapeHtml(project.image)}" alt="${escapeHtml(
+                project.imageAlt
+              )}" />
+                  <span class="detail-thumb-caption" style="background:rgba(183,121,31,0.92);">Split · 50 / 50</span>
+                </button>
+                <button type="button" class="detail-gallery-thumb" data-detail-preset="0" aria-label="View completed After photo">
+                  <img src="${escapeHtml(project.image)}" alt="${escapeHtml(
+                project.imageAlt
+              )} completed finish" />
+                  <span class="detail-thumb-caption">After · Completed</span>
+                </button>
               </div>`
             : ""
         }
@@ -1130,13 +1409,14 @@ function initProjectDetailPage() {
     </div>
   `;
 
-  // Interactive gallery thumbnail switching
-  const mainPhoto = document.getElementById("project-main-photo");
-  host.querySelectorAll("[data-gallery-src]").forEach((btn) => {
+  // Clicking Before / Split / After thumbnails syncs the main Before/After slider
+  host.querySelectorAll("[data-detail-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      if (mainPhoto) mainPhoto.src = btn.dataset.gallerySrc;
+      const targetVal = btn.dataset.detailPreset;
+      const presetBtn = host.querySelector(`[data-ba-preset="${targetVal}"]`);
+      presetBtn?.click();
       host
-        .querySelectorAll("[data-gallery-src]")
+        .querySelectorAll("[data-detail-preset]")
         .forEach((b) => b.classList.remove("is-active"));
       btn.classList.add("is-active");
     });
@@ -1148,6 +1428,7 @@ function initProjectDetailPage() {
    -------------------------------------------------------------------------- */
 document.addEventListener("DOMContentLoaded", () => {
   initHeader();
+  initHeroBeforeAfter();
   renderStats();
   renderProcessSteps("home-process-grid");
   renderProcessSteps("services-process-grid");
@@ -1156,6 +1437,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initProjectsAndFeatured(lightbox);
   initServiceDetailPage();
   initProjectDetailPage();
+  initBeforeAfterSliders(document);
   initTestimonialsSlider();
   initContactForm();
   initScrollReveal();
