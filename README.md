@@ -76,7 +76,7 @@ You can also run `npm start` from the root `shiv shakti` folder.
 The repository includes `vercel.json`, `api/index.js`, and root `package.json` configured for one-click Vercel deployment:
 
 1. Push your repository to GitHub.
-2. Import the repository in **Vercel** (`Framework Preset: Other`, leave Build Command empty — Vercel automatically uses `outputDirectory: "frontend"` and deploys `api/index.js` as a serverless Node API).
+2. Import the repository in **Vercel** (`Framework Preset: Other` — enforced automatically via `"framework": null` in `vercel.json`, and leave Build Command empty so Vercel uses `outputDirectory: "frontend"` and deploys `api/index.js` as a serverless Node API).
 3. In Vercel → **Project Settings → Environment Variables**, add:
    - `SMTP_USER` (e.g. `shivshaktienterprise2101@gmail.com`)
    - `SMTP_PASS` (your Gmail App Password)
