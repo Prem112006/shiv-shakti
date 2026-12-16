@@ -966,7 +966,7 @@ function initContactForm() {
           const ct = res.headers.get("content-type") || "";
           const json = ct.includes("application/json") ? await res.json() : null;
           if (!res.ok || !json?.success) {
-            throw new Error(json?.message || "Submission failed.");
+            throw new Error(json?.message || `Submission failed (HTTP ${res.status}).`);
           }
           savedInBackend = true;
 
@@ -1058,10 +1058,9 @@ function initContactForm() {
 
       if (savedInBackend) {
         showStatus(
-          "success",
-          "Inquiry saved locally, but no WEB3FORMS_ACCESS_KEY was found in backend/.env for email delivery."
+          "error",
+          "Email delivery is not configured on the server yet (add SMTP_USER & SMTP_PASS or WEB3FORMS_ACCESS_KEY in Vercel Environment Variables). Please click \"Send on WhatsApp\" below to send your details right away."
         );
-        form.reset();
       } else {
         showStatus(
           "error",

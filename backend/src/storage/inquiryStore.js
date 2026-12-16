@@ -17,9 +17,9 @@ async function ensureStore() {
 }
 
 export async function listInquiries() {
-  await ensureStore();
-  const raw = await fs.readFile(INQUIRIES_FILE, "utf8");
   try {
+    await ensureStore();
+    const raw = await fs.readFile(INQUIRIES_FILE, "utf8");
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
   } catch {
@@ -28,7 +28,6 @@ export async function listInquiries() {
 }
 
 export async function saveInquiry(input, source = "website") {
-  const existing = await listInquiries();
   const record = {
     id: crypto.randomUUID(),
     fullName: input.fullName,
@@ -40,7 +39,13 @@ export async function saveInquiry(input, source = "website") {
     createdAt: new Date().toISOString(),
     source,
   };
-  existing.unshift(record);
-  await fs.writeFile(INQUIRIES_FILE, JSON.stringify(existing, null, 2), "utf8");
+  try {
+    const existing = await listInquiries();
+    existing.unshift(record);
+    await ensureStore();
+    await fs.writeFile(INQUIRIES_FILE, JSON.stringify(existing, null, 2), "utf8");
+  } catch (err) {
+    console.warn("Notice: unable to persist inquiry JSON file:", err?.message || err);
+  }
   return record;
 }
