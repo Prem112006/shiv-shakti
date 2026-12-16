@@ -47,17 +47,21 @@ window.ShivShaktiConfig = (() => {
       web3FormsKey: "", // Paste your Web3Forms Access Key here
       formspreeUrl: "", // Or paste https://formspree.io/f/your_form_id
       backendUrl:
-        window.location.hostname === "localhost" ||
-        window.location.hostname === "127.0.0.1"
+        window.location.protocol === "file:"
           ? "http://localhost:5000"
-          : "",
+          : window.location.hostname === "localhost" ||
+              window.location.hostname === "127.0.0.1"
+            ? window.location.port === "5000"
+              ? window.location.origin
+              : "http://localhost:5000"
+            : window.location.origin,
     },
   };
 
   const STATS = [
     { value: "250+", label: "Projects Completed" },
     { value: "200+", label: "Happy Clients" },
-    { value: "10+", label: "Years of Experience" },
+    { value: "40+", label: "Years of Experience" },
     { value: "100%", label: "Custom Designs" },
   ];
 

@@ -336,6 +336,7 @@ ol {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  white-space: nowrap;
   color: rgba(31, 26, 23, 0.85);
   transition: color 0.2s ease, background-color 0.2s ease;
 }
@@ -379,6 +380,7 @@ ol {
   font-weight: 500;
   padding: 0.5rem 0.75rem;
   min-height: 44px;
+  white-space: nowrap;
   color: rgba(31, 26, 23, 0.85);
 }
 
@@ -426,14 +428,56 @@ ol {
 }
 
 @media (min-width: 1024px) {
+  .logo-img {
+    height: 44px;
+  }
   .nav-desktop {
     display: flex;
+    gap: 0.1rem;
+  }
+  .nav-link {
+    padding: 0.45rem 0.58rem;
+    font-size: 0.84rem;
   }
   .header-actions-desktop {
     display: flex;
+    gap: 0.45rem;
+  }
+  .header-phone {
+    padding: 0.45rem 0.45rem;
+    font-size: 0.8125rem;
+  }
+  .header-actions-desktop .btn {
+    padding: 0.55rem 1rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
   }
   .header-actions-mobile {
     display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .logo-img {
+    height: 54px;
+  }
+  .nav-desktop {
+    gap: 0.25rem;
+  }
+  .nav-link {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.875rem;
+  }
+  .header-actions-desktop {
+    gap: 0.75rem;
+  }
+  .header-phone {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .header-actions-desktop .btn {
+    padding: 0.65rem 1.35rem;
+    font-size: 0.9375rem;
   }
 }
 
@@ -592,8 +636,8 @@ ol {
   position: relative;
   z-index: 10;
   width: 100%;
-  padding-top: 6.5rem;
-  padding-bottom: 6.5rem;
+  padding-top: 5.75rem;
+  padding-bottom: 5.5rem;
 }
 
 @media (min-width: 640px) {
@@ -618,11 +662,19 @@ ol {
   background-color: rgba(250, 247, 242, 0.1);
   backdrop-filter: blur(8px);
   border: 1px solid rgba(217, 164, 65, 0.4);
-  padding: 0.4rem 1rem;
-  font-size: 0.8125rem;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.75rem;
   font-weight: 500;
   color: var(--brand-gold-light);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .hero-badge {
+    padding: 0.4rem 1rem;
+    font-size: 0.8125rem;
+    margin-bottom: 1.5rem;
+  }
 }
 
 .hero-title {
@@ -847,12 +899,17 @@ ol {
 .grid-2 {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 @media (min-width: 1024px) {
   .grid-2 {
-    grid-template-columns: repeat(2, 1fr);
     gap: 2rem;
   }
 }
@@ -897,12 +954,18 @@ ol {
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.25rem;
+  gap: 1rem;
+}
+
+@media (min-width: 768px) {
+  .stats-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+  }
 }
 
 @media (min-width: 1024px) {
   .stats-grid {
-    grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
   }
 }
@@ -1548,6 +1611,12 @@ ol {
   gap: 0.85rem;
 }
 
+@media (min-width: 640px) and (max-width: 1023px) {
+  .contact-channel-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .contact-channel-item {
   display: flex;
   align-items: flex-start;
@@ -1896,13 +1965,14 @@ a.contact-channel-item:hover {
   bottom: 5rem;
   right: 1rem;
   z-index: 40;
-  display: flex;
+  display: none;
   align-items: center;
   gap: 0.75rem;
 }
 
 @media (min-width: 768px) {
   .whatsapp-float-wrap {
+    display: flex;
     bottom: 1.5rem;
     right: 1.5rem;
   }

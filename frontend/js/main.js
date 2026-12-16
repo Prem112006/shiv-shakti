@@ -954,41 +954,48 @@ function initContactForm() {
       let resolvedWeb3Key = (web3FormsKey || "").trim();
       let savedInBackend = false;
 
-      // 1. Save inquiry to local Express backend (if running) — if SMTP is enabled on backend, it emails directly
+      // 1. Save inquiry to Express backend / Vercel serverless API (if available) — if SMTP is enabled, it emails directly
       if (backendUrl) {
         const cleanBase = backendUrl.replace(/\/$/, "");
-        const res = await fetch(`${cleanBase}/api/inquiries`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(data),
-        });
-        const json = await res.json();
-        if (!res.ok || !json.success) {
-          throw new Error(json.message || "Submission failed.");
-        }
-        savedInBackend = true;
+        try {
+          const res = await fetch(`${cleanBase}/api/inquiries`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(data),
+          });
+          const ct = res.headers.get("content-type") || "";
+          const json = ct.includes("application/json") ? await res.json() : null;
+          if (!res.ok || !json?.success) {
+            throw new Error(json?.message || "Submission failed.");
+          }
+          savedInBackend = true;
 
-        if (json.emailSentVia === "smtp") {
-          showStatus(
-            "success",
-            json.message ||
-              "Thank you! Your inquiry has been emailed to Shiv Shakti Enterprise."
-          );
-          form.reset();
-          return;
-        }
+          if (json.emailSentVia === "smtp") {
+            showStatus(
+              "success",
+              json.message ||
+                "Thank you! Your inquiry has been emailed to Shiv Shakti Enterprise."
+            );
+            form.reset();
+            return;
+          }
 
-        if (!resolvedWeb3Key) {
-          try {
-            const cfgRes = await fetch(`${cleanBase}/api/catalog/form-config`);
-            if (cfgRes.ok) {
-              const cfgJson = await cfgRes.json();
-              if (cfgJson.web3FormsKey) {
-                resolvedWeb3Key = cfgJson.web3FormsKey.trim();
+          if (!resolvedWeb3Key) {
+            try {
+              const cfgRes = await fetch(`${cleanBase}/api/catalog/form-config`);
+              if (cfgRes.ok) {
+                const cfgJson = await cfgRes.json();
+                if (cfgJson.web3FormsKey) {
+                  resolvedWeb3Key = cfgJson.web3FormsKey.trim();
+                }
               }
+            } catch {
+              // Ignore config fetch issue
             }
-          } catch {
-            // Ignore config fetch issue
+          }
+        } catch (backendErr) {
+          if (!resolvedWeb3Key && !formspreeUrl) {
+            throw backendErr;
           }
         }
       }

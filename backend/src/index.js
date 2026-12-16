@@ -1,6 +1,7 @@
 import "dotenv/config";
 import path from "node:path";
 import fs from "node:fs";
+import { fileURLToPath } from "node:url";
 import express from "express";
 import cors from "cors";
 import helmet from "helmet";
@@ -8,13 +9,18 @@ import { inquiriesRouter } from "./routes/inquiries.js";
 import { catalogRouter } from "./routes/catalog.js";
 import { verifySmtp } from "./services/mailer.js";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
 const FRONTEND_PORT = Number(process.env.FRONTEND_PORT) || 3000;
-const FRONTEND_DIR = path.resolve(process.cwd(), "..", "frontend");
-const CORS_ORIGIN =
+const FRONTEND_DIR = path.resolve(__dirname, "..", "..", "frontend");
+const ALLOWED_ORIGINS = (
   process.env.CORS_ORIGIN ||
-  "http://localhost:3000,http://localhost:5000,http://127.0.0.1:3000,http://127.0.0.1:5000,http://127.0.0.1:5500,http://localhost:5500";
+  "http://localhost:3000,http://localhost:5000,http://127.0.0.1:3000,http://127.0.0.1:5000,http://127.0.0.1:5500,http://localhost:5500"
+)
+  .split(",")
+  .map((s) => s.trim())
+  .filter(Boolean);
 
 app.use(
   helmet({
@@ -24,7 +30,18 @@ app.use(
 );
 app.use(
   cors({
-    origin: CORS_ORIGIN.split(",").map((s) => s.trim()),
+    origin(origin, callback) {
+      if (
+        !origin ||
+        ALLOWED_ORIGINS.includes(origin) ||
+        origin.endsWith(".vercel.app") ||
+        (process.env.VERCEL_URL && origin.includes(process.env.VERCEL_URL))
+      ) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
     methods: ["GET", "POST", "OPTIONS"],
   })
 );
@@ -60,29 +77,33 @@ if (fs.existsSync(FRONTEND_DIR)) {
   });
 }
 
-const primaryServer = app.listen(PORT, () => {
-  console.log(`Backend API running on  http://localhost:${PORT}/api/health`);
-  console.log(`Frontend running on     http://localhost:${PORT}`);
-  verifySmtp();
-});
-
-primaryServer.on("error", (err) => {
-  if (err?.code === "EADDRINUSE") {
-    console.error(
-      `Port ${PORT} is already in use by another process. Stop that process or change PORT in backend/.env.`
-    );
-    process.exit(1);
-  }
-  throw err;
-});
-
-if (FRONTEND_PORT && FRONTEND_PORT !== PORT) {
-  const frontendServer = app.listen(FRONTEND_PORT, () => {
-    console.log(`Frontend also open on   http://localhost:${FRONTEND_PORT}`);
+if (!process.env.VERCEL) {
+  const primaryServer = app.listen(PORT, () => {
+    console.log(`Backend API running on  http://localhost:${PORT}/api/health`);
+    console.log(`Frontend running on     http://localhost:${PORT}`);
+    verifySmtp();
   });
-  frontendServer.on("error", (err) => {
-    if (err?.code !== "EADDRINUSE") {
-      console.warn("Secondary frontend port notice:", err.message);
+
+  primaryServer.on("error", (err) => {
+    if (err?.code === "EADDRINUSE") {
+      console.error(
+        `Port ${PORT} is already in use by another process. Stop that process or change PORT in backend/.env.`
+      );
+      process.exit(1);
     }
+    throw err;
   });
+
+  if (FRONTEND_PORT && FRONTEND_PORT !== PORT) {
+    const frontendServer = app.listen(FRONTEND_PORT, () => {
+      console.log(`Frontend also open on   http://localhost:${FRONTEND_PORT}`);
+    });
+    frontendServer.on("error", (err) => {
+      if (err?.code !== "EADDRINUSE") {
+        console.warn("Secondary frontend port notice:", err.message);
+      }
+    });
+  }
 }
+
+export default app;

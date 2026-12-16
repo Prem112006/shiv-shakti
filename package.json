@@ -3,10 +3,18 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Run both Shiv Shakti Enterprise frontend and backend simultaneously",
+  "description": "Run both Shiv Shakti Enterprise frontend and backend simultaneously or deploy on Vercel",
   "scripts": {
     "dev": "npm --prefix backend run dev",
     "start": "npm --prefix backend start",
     "install:backend": "npm --prefix backend install"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "nodemailer": "^10.6.7",
+    "zod": "^3.24.2"
   }
 }

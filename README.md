@@ -71,6 +71,15 @@ You can also run `npm start` from the root `shiv shakti` folder.
 
 ---
 
-## 4. Deploying Static Frontend
+## 4. Deploying Full-Stack (Frontend + API) on Vercel
 
-Upload the `frontend/` folder directly to **Vercel**, **Netlify**, **GitHub Pages**, **Cloudflare Pages**, or any shared web host — no build step required.
+The repository includes `vercel.json`, `api/index.js`, and root `package.json` configured for one-click Vercel deployment:
+
+1. Push your repository to GitHub.
+2. Import the repository in **Vercel** (`Framework Preset: Other`, leave Build Command empty — Vercel automatically uses `outputDirectory: "frontend"` and deploys `api/index.js` as a serverless Node API).
+3. In Vercel → **Project Settings → Environment Variables**, add:
+   - `SMTP_USER` (e.g. `shivshaktienterprise2101@gmail.com`)
+   - `SMTP_PASS` (your Gmail App Password)
+   - `SMTP_TO` (e.g. `shivshaktienterprise2101@gmail.com`)
+   - *(Optional)* `WEB3FORMS_ACCESS_KEY` if you also want Web3Forms fallback.
+4. Click **Deploy** — clean URLs (`/`, `/about`, `/services`, `/projects`, `/why-choose-us`, `/contact`) and `/api/*` routes (`/api/health`, `/api/inquiries`) work automatically.

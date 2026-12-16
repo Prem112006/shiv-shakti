@@ -11,8 +11,7 @@ window.ShivShaktiData = (() => {
       after: "assets/work/kitchen-after.jpg",
     },
     kitchenSage: {
-      before:
-        "https://images.unsplash.com/photo-1704742950992-9815a104820c?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/kitchen2-before.jpg",
       after: "assets/work/kitchen2-after.jpg",
     },
     bedroomTeak: {
@@ -20,74 +19,56 @@ window.ShivShaktiData = (() => {
       after: "assets/work/bedroom-after.jpg",
     },
     bedroomFluted: {
-      before:
-        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/bedroom2-before.jpg",
+      after: "assets/work/bedroom2-after.jpg",
     },
     livingFlutedTv: {
       before: "assets/work/living-before.jpg",
       after: "assets/work/living-after.jpg",
     },
     livingArchitectural: {
-      before:
-        "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/living-arch-before.jpg",
+      after: "assets/work/living-arch-after.jpg",
     },
     livingScandi: {
-      before:
-        "https://images.unsplash.com/photo-1505798577917-a65157d3320a?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/living2-before.jpg",
+      after: "assets/work/living2-after.jpg",
     },
     homeCustom: {
-      before:
-        "https://images.unsplash.com/photo-1769353086138-19ee65291a04?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/home-custom-before.jpg",
+      after: "assets/work/home-custom-after.jpg",
     },
     wardrobeSliding: {
       before: "assets/work/wardrobe-before.jpg",
       after: "assets/work/wardrobe-after.jpg",
     },
     wardrobeMinimalTeak: {
-      before:
-        "https://images.unsplash.com/photo-1769353086138-19ee65291a04?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1558997519-83ea9252edf8?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/wardrobe2-before.jpg",
+      after: "assets/work/wardrobe2-after.jpg",
     },
     officeWorkstations: {
       before: "assets/work/office-before.jpg",
       after: "assets/work/office-after.jpg",
     },
     officeCorridor: {
-      before:
-        "https://images.unsplash.com/photo-1656733911001-16912b79d2bf?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/office2-before.jpg",
+      after: "assets/work/office2-after.jpg",
     },
     officeTimberStudio: {
-      before:
-        "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/studio-before.jpg",
+      after: "assets/work/studio-after.jpg",
     },
     cafeRoastery: {
       before: "assets/work/cafe-before.jpg",
       after: "assets/work/cafe-after.jpg",
     },
     restaurantFineDine: {
-      before:
-        "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/restaurant-before.jpg",
+      after: "assets/work/restaurant-after.jpg",
     },
     commercialBistro: {
-      before:
-        "https://images.unsplash.com/photo-1704742950992-9815a104820c?auto=format&fit=crop&w=1200&q=80",
-      after:
-        "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+      before: "assets/work/bistro-before.jpg",
+      after: "assets/work/bistro-after.jpg",
     },
   };
 
@@ -179,6 +160,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "living-room-furniture",
+      beforeImage: PAIRS.livingArchitectural.before,
+      beforeAlt:
+        "Empty unfurnished architectural living room with timber window frames and bare plank flooring before sofa and table installation",
       name: "Living Room Furniture",
       category: "Residential",
       description:
@@ -232,6 +216,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "customized-home-furniture",
+      beforeImage: PAIRS.homeCustom.before,
+      beforeAlt:
+        "Bare plastered apartment wall with exposed electrical switchboxes before bespoke home woodwork and paneling",
       name: "Customized Home Furniture",
       category: "Residential",
       description:
@@ -315,6 +302,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "restaurant-furniture",
+      beforeImage: PAIRS.restaurantFineDine.before,
+      beforeAlt:
+        "Raw concrete commercial restaurant shell with bare columns and ceiling wires prior to dining interior buildout",
       name: "Restaurant Furniture",
       category: "Commercial",
       description:
@@ -340,6 +330,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "commercial-interior-furniture",
+      beforeImage: PAIRS.officeTimberStudio.before,
+      beforeAlt:
+        "Empty commercial studio shell with tall industrial windows and bare plastered walls prior to timber partitions",
       name: "Commercial Interior Furniture",
       category: "Commercial",
       description:
@@ -365,6 +358,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "reception-workstation-furniture",
+      beforeImage: PAIRS.officeCorridor.before,
+      beforeAlt:
+        "Raw concrete office floorplate with exposed ceiling cable trays and drywall seams prior to reception and corridor fit-out",
       name: "Reception & Workstation Furniture",
       category: "Commercial",
       description:
@@ -390,6 +386,9 @@ window.ShivShaktiData = (() => {
     },
     {
       id: "customized-commercial-furniture",
+      beforeImage: PAIRS.commercialBistro.before,
+      beforeAlt:
+        "Empty industrial commercial hall with exposed brick and concrete slab prior to custom bistro woodwork",
       name: "Customized Commercial Furniture",
       category: "Commercial",
       description:
@@ -449,6 +448,9 @@ window.ShivShaktiData = (() => {
     // 2. Kitchen #2 (Completely different Sage & Light Oak L-shaped kitchen!)
     {
       id: "proj-open-plan-kitchen-living",
+      beforeImage: PAIRS.kitchenSage.before,
+      beforeAlt:
+        "Bare cement-plastered kitchen alcove with open kadappa supports, chimney core cutout, and exposed sink plumbing before sage & oak cabinets",
       title: "Sage & Light Oak L-Shaped Kitchen",
       category: "Residential",
       subType: "Kitchen",
@@ -506,6 +508,9 @@ window.ShivShaktiData = (() => {
     // 4. Bedroom #2 (Distinct Luxury Fluted Upholstered Bedroom!)
     {
       id: "proj-botanical-accent-suite",
+      beforeImage: PAIRS.bedroomFluted.before,
+      beforeAlt:
+        "Empty master bedroom suite with bare wall outlets, ceiling light junction, and floor-to-ceiling windows prior to fluted bed installation",
       title: "Fluted Upholstered Luxury Bedroom",
       category: "Residential",
       subType: "Bedroom",
@@ -563,6 +568,9 @@ window.ShivShaktiData = (() => {
     // 6. Living & TV #2 (Distinct Scandinavian Living & Turned Wood Tables!)
     {
       id: "proj-sculptural-living-lounge",
+      beforeImage: PAIRS.livingScandi.before,
+      beforeAlt:
+        "Empty sunlit living room with plain back wall, contractor pencil layout lines, and bare tiled floor prior to furniture placement",
       title: "Scandinavian Living & Solid Wood Tables",
       category: "Residential",
       subType: "Living & TV",
@@ -620,6 +628,9 @@ window.ShivShaktiData = (() => {
     // 8. Wardrobe #2 (Distinct Natural Solid Teak Hinged Cabinet!)
     {
       id: "proj-wardrobe-dressing-niche",
+      beforeImage: PAIRS.wardrobeMinimalTeak.before,
+      beforeAlt:
+        "Bare plastered bedroom wall niche with carpenter pencil layout lines prior to installing the natural teak wardrobe",
       title: "Natural Teak Minimalist Wardrobe",
       category: "Residential",
       subType: "Wardrobe",
@@ -677,6 +688,9 @@ window.ShivShaktiData = (() => {
     // 10. Office / Reception #2 (Distinct Dark Glass Corridor & Lounge Credenza!)
     {
       id: "proj-corporate-workstation-bay",
+      beforeImage: PAIRS.officeCorridor.before,
+      beforeAlt:
+        "Bare commercial concrete office floorplate with raw pillars and drywall partitions before walnut credenza and glass cabin install",
       title: "Corporate Corridor & Credenza Bay",
       category: "Commercial",
       subType: "Reception",
@@ -734,6 +748,9 @@ window.ShivShaktiData = (() => {
     // 12. Cafe & Restaurant #2 (Distinct Upscale Wood-Slat Fine Dining!)
     {
       id: "proj-fine-dine-bistro",
+      beforeImage: PAIRS.restaurantFineDine.before,
+      beforeAlt:
+        "Empty raw concrete restaurant hall with unfinished columns and hanging ceiling wires prior to fine-dining woodworking",
       title: "Signature Wood-Slat Fine Dining",
       category: "Commercial",
       subType: "Cafe & Restaurant",
