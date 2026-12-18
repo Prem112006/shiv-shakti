@@ -10,9 +10,7 @@ catalogRouter.get("/services", (_req, res) => {
       "Bedroom Furniture",
       "Modular Kitchen",
       "Wardrobes",
-      "Living Room Furniture",
       "TV Units",
-      "Customized Home Furniture",
     ],
     commercial: [
       "Office Furniture",

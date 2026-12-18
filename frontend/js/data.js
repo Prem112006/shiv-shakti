@@ -6,41 +6,17 @@
 
 window.ShivShaktiData = (() => {
   const PAIRS = {
-    kitchenWalnut: {
-      before: "assets/work/kitchen-before.jpg",
-      after: "assets/work/kitchen-after.jpg",
-    },
     kitchenCharcoal: {
       before: "assets/work/kitchen3-before.jpg",
       after: "assets/work/kitchen3-after.jpg",
-    },
-    bedroomTeak: {
-      before: "assets/work/bedroom-before.jpg",
-      after: "assets/work/bedroom-after.jpg",
     },
     bedroomBacklit: {
       before: "assets/work/bedroom3-before.jpg",
       after: "assets/work/bedroom3-after.jpg",
     },
-    livingFlutedTv: {
-      before: "assets/work/living-before.jpg",
-      after: "assets/work/living-after.jpg",
-    },
-    livingArchitectural: {
-      before: "assets/work/living-arch-before.jpg",
-      after: "assets/work/living-arch-after.jpg",
-    },
     livingModernTv: {
       before: "assets/work/living3-before.jpg",
       after: "assets/work/living3-after.jpg",
-    },
-    homeCustom: {
-      before: "assets/work/home-custom-before.jpg",
-      after: "assets/work/home-custom-after.jpg",
-    },
-    wardrobeSliding: {
-      before: "assets/work/wardrobe-before.jpg",
-      after: "assets/work/wardrobe-after.jpg",
     },
     wardrobeGreigeFluted: {
       before: "assets/work/wardrobe3-before.jpg",
@@ -73,174 +49,118 @@ window.ShivShaktiData = (() => {
   };
 
   const SERVICES = [
-    // Residential Furniture (6 — all unique photos)
+    // Residential Furniture (4 — matched to Residential projects)
     {
       id: "bedroom-furniture",
-      beforeImage: PAIRS.bedroomTeak.before,
+      beforeImage: PAIRS.bedroomBacklit.before,
       beforeAlt:
-        "Bare unfurnished apartment bedroom prior to custom bed and wardrobe installation",
+        "Empty bedroom wall with pencil layout marks, open electrical switchboxes, and bare concrete floor before furniture work",
       name: "Bedroom Furniture",
       category: "Residential",
       description:
-        "Hydraulic storage beds, upholstered headboards, bedside tables, and dressing consoles crafted for serene everyday comfort.",
+        "Storage beds, soft cushioned headboards, fluted wall panels with warm LED shelves, floating side tables, and wooden-frame mirrors.",
       longDescription:
-        "Your bedroom should combine restful warmth with clutter-free storage. We design and fabricate custom hydraulic box beds, cushioned or fluted timber headboards, matching bedside tables, study/vanity corners, and full dressing consoles built strictly to your room dimensions.",
+        "Starting from bare plastered walls and a raw floor, we build strong 18mm waterproof plywood beds with teak wood borders and soft cushioned headboards. We can add vertical fluted wall panels, a warm LED-lit wooden shelf above the bed, wall-mounted drawer side tables under your switchboards, and full-length dressing mirrors made to your exact room size.",
       idealFor: "Master Bedrooms, Guest Rooms, Kids Bedrooms & Villas",
       timeline: "2 – 4 Weeks",
       materials: {
-        core: "18mm BWP / Commercial Grade Plywood & Seasoned Hardwood",
-        finishes: "Natural Teak Veneer, Matte Laminate, Acrylic or PU Polish",
-        hardware: "Heavy-Duty Hydraulic Lift Channels & Soft-Close Drawer Slides",
+        core: "18mm Waterproof Plywood & Seasoned Solid Wood",
+        finishes: "Teak Wood Veneer, Soft Suede/Fabric Cushioning, Matte Laminate & LED Strip",
+        hardware: "Heavy-Duty Storage Bed Lifts & Smooth Soft-Close Drawer Channels",
       },
       highlights: [
-        "Noise-free hydraulic storage bed frames with strong steel lift brackets",
-        "Custom padded, fluted wood, or cane-accented headboards",
-        "Matching floating or floor-standing bedside tables with concealed wiring",
-        "Integrated dressing mirror units with hidden jewelry & cosmetic organizers",
+        "Strong 18mm plywood storage beds with teak wood borders and soft cushioned headboards",
+        "Vertical fluted wall panels with warm LED-lit wooden display shelves",
+        "Wall-mounted floating side tables fitted neatly below bedroom switchboards",
+        "Full-length mirrors in matching wooden frames with hidden wiring inside",
       ],
-      image: PAIRS.bedroomTeak.after,
+      image: PAIRS.bedroomBacklit.after,
       imageAlt:
-        "Completed Indian master bedroom with teak platform bed, upholstered headboard, and full wardrobe",
+        "Finished master bedroom with cushioned bed, fluted wall panels, warm LED shelf, side table, and mirror",
     },
     {
       id: "modular-kitchen",
-      beforeImage: PAIRS.kitchenWalnut.before,
+      beforeImage: PAIRS.kitchenCharcoal.before,
       beforeAlt:
-        "Bare cement-plastered kitchen walls and open kadappa granite platform before modular work",
+        "Empty cement kitchen wall with pencil marks, electrical points, and water pipes before kitchen work",
       name: "Modular Kitchen",
       category: "Residential",
       description:
-        "Ergonomic L-shaped, U-shaped, and island kitchens with moisture-resistant ply, soft-close channels, and sleek finishes.",
+        "Waterproof marine plywood kitchens with handle-free grey drawers, white quartz counters, black glass & terracotta cabinets, and LED loft lighting.",
       longDescription:
-        "Built for heavy Indian cooking workflows and effortless upkeep, our modular kitchens combine calibrated moisture-resistant BWP marine plywood carcasses with precision-aligned drawers, corner carousels, tall pantry units, and easy-to-clean shutter finishes.",
+        "Built from bare cement walls and open plumbing lines for daily Indian cooking, we make strong waterproof marine plywood bottom boxes with smooth handle-free grey drawers. We pair them with easy-to-clean white quartz stone counters, under-mount sinks, black glass and terracotta upper cabinets, and bright LED light strips under the overhead lofts.",
       idealFor: "New Apartments, Independent Homes, Kitchen Renovations",
       timeline: "3 – 5 Weeks",
       materials: {
-        core: "IS:710 BWP Marine Plywood / HDHMR Moisture-Resistant Carcass",
-        finishes: "High-Gloss Acrylic, Matte Anti-Fingerprint Laminate, Fluted Glass & PU",
-        hardware: "Soft-Close Tandem Drawers, Pantry Pull-Outs & Corner Magic Units",
+        core: "Waterproof Marine Plywood (IS:710) for Wet & Daily Kitchen Use",
+        finishes: "Matte Charcoal & Terracotta Laminate, Black Tinted Glass & White Quartz",
+        hardware: "Smooth Soft-Close Drawer Channels, Tall Pantry Pull-Outs & Corner Units",
       },
       highlights: [
-        "Tailored L-shaped, U-shaped, parallel, or island kitchen ergonomics",
-        "Moisture-proof under-sink aluminum/PVC lining and ventilation cutouts",
-        "Dedicated tall units for built-in microwave, OTG, and bottle pull-outs",
-        "Concealed profile lighting under overhead cabinets for crisp counter visibility",
+        "Waterproof marine plywood cabinets that stay safe from water, steam, and spills",
+        "Handle-free matte drawers with soft-close channels that close quietly",
+        "White quartz stone counters with sleek sinks, tall pantry towers, and corner racks",
+        "Bright LED strip lights fitted under upper cabinets for clear cooking visibility",
       ],
-      image: PAIRS.kitchenWalnut.after,
+      image: PAIRS.kitchenCharcoal.after,
       imageAlt:
-        "Completed custom Indian modular kitchen with walnut base cabinets, cream shutters, and tall pantry",
+        "Finished modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
     },
     {
       id: "wardrobes",
-      beforeImage: PAIRS.wardrobeSliding.before,
+      beforeImage: PAIRS.wardrobeGreigeFluted.before,
       beforeAlt:
-        "Bare plastered recessed wall with contractor pencil marks and concrete loft slab before wardrobe install",
+        "Empty bedroom corner wall with pencil marks and open switchboxes before wardrobe work",
       name: "Wardrobes",
       category: "Residential",
       description:
-        "Floor-to-ceiling sliding, hinged, and walk-in wardrobes engineered with smart internal organizers and mirror shutters.",
+        "Floor-to-ceiling 4-door hinged and sliding wardrobes made from 18mm waterproof plywood with matte laminate, ribbed wood bands, and soft-close hinges.",
       longDescription:
-        "Maximize every square foot of wall height with custom floor-to-ceiling wardrobes and loft storage. Whether you prefer sleek sliding tracks for compact bedrooms or grand walk-in closets with glass shutters and warm sensor lighting, every compartment is planned around your wardrobe.",
+        "We measure your wall niche carefully and build full-height wardrobes from floor to ceiling out of strong 18mm waterproof plywood. Choose smooth matte laminate shutters with neat ribbed center design lines, slim black handles, and soft-close hinges—plus custom shelves, saree/blazer hangers, drawers, and clean switchboard cutouts.",
       idealFor: "Master Suites, Walk-In Closets, Compact Bedrooms & Kids Rooms",
       timeline: "2 – 3 Weeks",
       materials: {
-        core: "18mm Calibrated Commercial / BWP Plywood with 1mm Edge Banding",
-        finishes: "Veneer, Textured Laminate, Lacquered Glass & Fluted Profiles",
-        hardware: "Smooth-Glide Sliding Channels, Soft-Close Hinges & Trouser Pull-Outs",
+        core: "18mm Waterproof Plywood with Thick Edge Tape",
+        finishes: "Matte Laminate, Ribbed Wood Trim, Teak Veneer & Tinted Glass",
+        hardware: "Soft-Close Door Hinges, Smooth Sliding Tracks & Lockable Drawers",
       },
       highlights: [
-        "Floor-to-ceiling design with seamless overhead loft storage",
-        "Custom internal dividers for sarees, blazers, drawers, and locker safes",
-        "Aluminum-framed tinted glass or full-length mirror shutter options",
-        "Motion-sensor LED strip lighting inside hanging bays",
+        "Built floor-to-ceiling out of 18mm waterproof plywood for maximum clothes storage",
+        "Clean ribbed wood middle bands, slim black handles, or glass/mirror shutters",
+        "Soft-close hinges and smooth sliding tracks so doors never bang or stick",
+        "Custom inside shelves, hanger rods, locker drawers, and neat switchboard cutouts",
       ],
-      image: PAIRS.wardrobeSliding.after,
+      image: PAIRS.wardrobeGreigeFluted.after,
       imageAlt:
-        "Completed sliding teak laminate wardrobe with frosted glass band, loft cabinets, and dressing console",
-    },
-    {
-      id: "living-room-furniture",
-      beforeImage: PAIRS.livingArchitectural.before,
-      beforeAlt:
-        "Empty unfurnished architectural living room with timber window frames and bare plank flooring before sofa and table installation",
-      name: "Living Room Furniture",
-      category: "Residential",
-      description:
-        "Bespoke sofas, wooden coffee tables, accent consoles, and wall paneling that anchor warm, welcoming living spaces.",
-      longDescription:
-        "Your living room sets the tone for the entire home. We craft solid-wood and upholstered seating, sculptural center tables, foyer shoe & key consoles, dining sets, and architectural wall paneling tailored to your room's traffic flow and natural light.",
-      idealFor: "Living Rooms, Drawing Rooms, Foyers & Open-Plan Lounges",
-      timeline: "2 – 4 Weeks",
-      materials: {
-        core: "Seasoned Teak / Marandi Solid Wood & High-Density Foam Framing",
-        finishes: "Melamine / PU Wood Polish, Natural Veneer & Performance Fabrics",
-        hardware: "Concealed Console Hinges, Brass Inlays & Felt Floor Glides",
-      },
-      highlights: [
-        "Custom L-shaped, 3+2, or lounge sofas sized cleanly to room proportions",
-        "Solid-wood coffee tables, nesting side tables, and entryway consoles",
-        "Fluted timber, brass inlay, or stone-cladded feature wall paneling",
-        "Matching dining tables and crockery sideboards for open living-dining plans",
-      ],
-      image: PAIRS.livingArchitectural.after,
-      imageAlt:
-        "Spacious contemporary living room with custom sofa, solid wood center table, and architectural wood trim",
+        "Finished floor-to-ceiling 4-door matte grey-beige wardrobe with ribbed middle band, black handles, and wooden ceiling strips",
     },
     {
       id: "tv-units",
-      beforeImage: PAIRS.livingFlutedTv.before,
+      beforeImage: PAIRS.livingModernTv.before,
       beforeAlt:
-        "Bare TV wall with exposed electrical conduit and socket cutouts before fluted walnut paneling",
+        "Empty living room wall with open electrical boxes and hanging wires before TV unit work",
       name: "TV Units",
       category: "Residential",
       description:
-        "Floating media consoles, fluted wooden backdrops, concealed cable routing, and ambient LED display niches.",
+        "Teak wood TV wall panels that hide all wires, paired with white marble-look TV cabinets, bronze mirrors, LED lights, and side glass cupboards.",
       longDescription:
-        "Turn your entertainment wall into an uncluttered focal point. Our custom TV units hide every set-top box, router, and power cable behind clean access panels while pairing floating storage drawers with warm wood louvers and backlit display shelves.",
-      idealFor: "Living Rooms, Family Lounges & Master Bedroom Media Walls",
+        "Starting from bare walls and hanging cables, we build a sturdy 18mm plywood frame behind the TV so every power, HDMI, and speaker wire stays completely hidden inside. We finish the wall in warm teak wood veneer with a bronze-tinted mirror top and soft LED light, paired with a white marble-look lower cabinet and side glass storage cupboard.",
+      idealFor: "Living Rooms, Family Lounges & Master Bedroom TV Walls",
       timeline: "1 – 2 Weeks",
       materials: {
-        core: "18mm Moisture-Resistant Plywood & Charcoal/Wood Louver Panels",
-        finishes: "Walnut Veneer, Matte Laminate, Marble-Look Laminate & Profile LED",
-        hardware: "Push-to-Open / Soft-Close Drawer Channels & Hidden Wire Grommets",
+        core: "18mm Waterproof Plywood & Seasoned Wood Framing",
+        finishes: "Teak Wood Veneer, White Marble-Look Laminate, Bronze Mirror & LED Light",
+        hardware: "Soft-Close Drawers, Brass Knobs, Metal Legs & Hidden Wire Channels",
       },
       highlights: [
-        "100% concealed HDMI, power, and Wi-Fi router wire management",
-        "Floating bottom consoles for effortless floor cleaning underneath",
-        "Warm backlit display niches for books, art pieces, and soundbars",
-        "Engineered wall-mount reinforcement for large-format 55–85 inch TVs",
+        "100% hidden TV, set-top box, Wi-Fi router, and speaker wires inside the back panel",
+        "Low TV cabinet in white marble-look laminate with drawers and open shelf space",
+        "Warm teak wood backdrop with bronze-tinted mirror header and soft side LED glow",
+        "Optional tall glass-door side cupboard and matching room door frame",
       ],
-      image: PAIRS.livingFlutedTv.after,
+      image: PAIRS.livingModernTv.after,
       imageAlt:
-        "Completed fluted walnut TV panel and floating media console in a sunlit living room",
-    },
-    {
-      id: "customized-home-furniture",
-      beforeImage: PAIRS.homeCustom.before,
-      beforeAlt:
-        "Bare plastered apartment wall with exposed electrical switchboxes before bespoke home woodwork and paneling",
-      name: "Customized Home Furniture",
-      category: "Residential",
-      description:
-        "Tailor-made study desks, pooja units, crockery cabinets, shoe racks, and full-home turnkey woodwork built to measure.",
-      longDescription:
-        "Every home has unique corners and traditions that ready-made furniture never fits properly. We build bespoke pooja mandirs, ergonomic work-from-home study stations, bar/crockery cabinets, utility laundry storage, and complete full-home turnkey woodwork.",
-      idealFor: "Full-Home Contracting, Study Rooms, Pooja Corners & Balconies",
-      timeline: "2 – 6 Weeks (Scope Dependent)",
-      materials: {
-        core: "BWP / MR Plywood, Seasoned Timber & Corian / Stone Accents",
-        finishes: "CNC Jaali Cuts, Gold Brass Accents, Veneers & Matte Laminates",
-        hardware: "Soft-Close Hinges, Lockable Drawers & Glass Display Fittings",
-      },
-      highlights: [
-        "Custom pooja units with CNC wood jaali, bell niches, and drawer storage",
-        "Ergonomic study & WFH desks with overhead bookcases and task lighting",
-        "Glass-front crockery units, bar counters, and ventilated shoe cabinets",
-        "Single-contract full-home execution across all rooms with unified finishes",
-      ],
-      image: PAIRS.homeCustom.after,
-      imageAlt:
-        "Bespoke residential seating, solid wood side tables, and custom wall paneling",
+        "Finished living room TV unit with teak wood wall, bronze mirror top, white marble-look cabinet, and side glass cupboard",
     },
 
     // Commercial Furniture (6 — all unique photos)

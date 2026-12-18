@@ -2178,20 +2178,16 @@ a.contact-channel-item:hover {
 }
 
 .ba-slider.ba-tall {
-  height: 16.5rem;
+  height: auto;
+  aspect-ratio: 16 / 9;
 }
 
 .ba-slider.ba-detail {
-  height: 310px;
+  height: auto;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(183, 121, 31, 0.25);
   box-shadow: var(--shadow-xl);
-}
-
-@media (min-width: 640px) {
-  .ba-slider.ba-detail {
-    height: 440px;
-  }
 }
 
 .ba-slider.ba-lightbox {

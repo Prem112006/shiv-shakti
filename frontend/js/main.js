@@ -427,6 +427,7 @@ function renderServiceCards() {
       afterAlt: s.imageAlt,
       beforeImage: s.beforeImage,
       beforeAlt: s.beforeAlt,
+      sizeClass: "ba-tall",
       detailUrl,
       overlayHtml: `<span class="card-badge" style="z-index:3;">${escapeHtml(
         s.category
@@ -1251,7 +1252,7 @@ function initServiceDetailPage() {
       <a href="service-detail.html?id=${encodeURIComponent(prevService.id)}" class="btn btn-outline">
         ← ${escapeHtml(prevService.name)}
       </a>
-      <a href="services.html" class="btn btn-dark">All 12 Services</a>
+      <a href="services.html" class="btn btn-dark">All ${SERVICES.length} Services</a>
       <a href="service-detail.html?id=${encodeURIComponent(nextService.id)}" class="btn btn-outline">
         ${escapeHtml(nextService.name)} →
       </a>
