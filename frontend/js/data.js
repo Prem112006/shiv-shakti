@@ -10,17 +10,17 @@ window.ShivShaktiData = (() => {
       before: "assets/work/kitchen-before.jpg",
       after: "assets/work/kitchen-after.jpg",
     },
-    kitchenSage: {
-      before: "assets/work/kitchen2-before.jpg",
-      after: "assets/work/kitchen2-after.jpg",
+    kitchenCharcoal: {
+      before: "assets/work/kitchen3-before.jpg",
+      after: "assets/work/kitchen3-after.jpg",
     },
     bedroomTeak: {
       before: "assets/work/bedroom-before.jpg",
       after: "assets/work/bedroom-after.jpg",
     },
-    bedroomFluted: {
-      before: "assets/work/bedroom2-before.jpg",
-      after: "assets/work/bedroom2-after.jpg",
+    bedroomBacklit: {
+      before: "assets/work/bedroom3-before.jpg",
+      after: "assets/work/bedroom3-after.jpg",
     },
     livingFlutedTv: {
       before: "assets/work/living-before.jpg",
@@ -30,9 +30,9 @@ window.ShivShaktiData = (() => {
       before: "assets/work/living-arch-before.jpg",
       after: "assets/work/living-arch-after.jpg",
     },
-    livingScandi: {
-      before: "assets/work/living2-before.jpg",
-      after: "assets/work/living2-after.jpg",
+    livingModernTv: {
+      before: "assets/work/living3-before.jpg",
+      after: "assets/work/living3-after.jpg",
     },
     homeCustom: {
       before: "assets/work/home-custom-before.jpg",
@@ -42,9 +42,9 @@ window.ShivShaktiData = (() => {
       before: "assets/work/wardrobe-before.jpg",
       after: "assets/work/wardrobe-after.jpg",
     },
-    wardrobeMinimalTeak: {
-      before: "assets/work/wardrobe2-before.jpg",
-      after: "assets/work/wardrobe2-after.jpg",
+    wardrobeGreigeFluted: {
+      before: "assets/work/wardrobe3-before.jpg",
+      after: "assets/work/wardrobe3-after.jpg",
     },
     officeWorkstations: {
       before: "assets/work/office-before.jpg",
@@ -415,364 +415,250 @@ window.ShivShaktiData = (() => {
   ];
 
   const PROJECTS = [
-    // 1. Kitchen #1
+    // 1. Kitchen
     {
-      id: "proj-island-modular-kitchen",
-      beforeImage: PAIRS.kitchenWalnut.before,
+      id: "proj-charcoal-terracotta-kitchen",
+      beforeImage: PAIRS.kitchenCharcoal.before,
       beforeAlt:
-        "Bare cement-plastered Indian kitchen wall and open kadappa granite platform before modular cabinets",
-      title: "Walnut & Cream Modular Kitchen",
+        "Empty cement kitchen wall with pencil marks, electrical points, and water pipes before kitchen work",
+      title: "Charcoal, Terracotta & Black Glass Kitchen",
       category: "Residential",
       subType: "Kitchen",
-      location: "[CITY] — Apartment",
+      location: "Ahmedabad, Gujarat — Residence",
       year: "2026",
-      area: "145 sq. ft. Kitchen",
+      area: "155 sq. ft. Kitchen",
       timeline: "3.5 Weeks",
-      scope: "BWP Marine Ply Carcass, Tall Pantry & Chimney Hood",
+      scope: "Lower Cabinets, White Quartz Counter, Upper Glass Cabinets & Overhead Lofts",
       description:
-        "Complete modular kitchen transformation turning a bare kadappa-and-plaster shell into a warm walnut and matte-cream kitchen with full storage.",
+        "Modern modular kitchen made with waterproof plywood, handle-free grey drawers, white quartz counter, and black glass with terracotta upper cabinets.",
       longDescription:
-        "Starting from bare cement walls, chiseled electrical grooves, and open granite partitions, our team built moisture-resistant BWP marine plywood base shutters in warm walnut laminate, overhead cream cabinets, a built-in chimney housing, and a full-height appliance pantry tower.",
-      materials: "IS:710 Marine BWP Ply, Walnut & Cream Matte Laminate, Soft-Close Channels",
+        "We started with a bare cement wall, open water pipes, and electrical points. First, we built strong waterproof marine plywood boxes for the bottom cabinets and fitted smooth soft-close drawers with matte grey laminate. Next, we installed a white quartz stone counter with a black sink and copper tap. On the upper wall, we made black glass and terracotta-colour cabinets, topped with grey loft storage and an LED light strip underneath.",
+      materials: "Waterproof Marine Plywood, Matte Grey & Terracotta Laminate, Black Glass, White Quartz Stone",
       highlights: [
-        "Enclosed open granite platform with moisture-resistant walnut base shutters",
-        "Full-height right-side pantry and microwave/oven housing tower",
-        "Soft-close tandem cutlery and thali drawers with SS profiles",
-        "Tiled backsplash integration and clean electrical switchboard alignment",
+        "Built with waterproof marine plywood so water and steam do not damage the cabinets",
+        "Handle-free grey lower drawers with smooth soft-close channels that shut quietly",
+        "Easy-to-clean white quartz counter with a black sink and copper tap",
+        "Black glass and terracotta upper cabinets with bright LED strip lighting under the loft",
       ],
-      image: PAIRS.kitchenWalnut.after,
+      image: PAIRS.kitchenCharcoal.after,
       imageAlt:
-        "Completed walnut and cream Indian modular kitchen with granite counter and tall pantry",
+        "Finished modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
       featured: true,
     },
-    // 2. Kitchen #2 (Completely different Sage & Light Oak L-shaped kitchen!)
-    {
-      id: "proj-open-plan-kitchen-living",
-      beforeImage: PAIRS.kitchenSage.before,
-      beforeAlt:
-        "Bare cement-plastered kitchen alcove with open kadappa supports, chimney core cutout, and exposed sink plumbing before sage & oak cabinets",
-      title: "Sage & Light Oak L-Shaped Kitchen",
-      category: "Residential",
-      subType: "Kitchen",
-      location: "[CITY] — Duplex Home",
-      year: "2026",
-      area: "165 sq. ft. L-Kitchen",
-      timeline: "4 Weeks",
-      scope: "Sage G-Profile Lower Units, Oak Overhead Cabinets & Tall Pantry",
-      description:
-        "Fresh L-shaped family kitchen pairing matte sage-green lower shutters and white quartz with light oak upper cabinets and left appliance tower.",
-      longDescription:
-        "Designed for bright cross-ventilation and effortless everyday cooking, this L-shaped kitchen combines G-profile sage-green lower drawers with warm light-oak upper shutters, under-cabinet warm profile lighting, and a dedicated microwave/oven tower on the left.",
-      materials: "IS:710 BWP Marine Ply, Matte Sage & Oak Laminates, White Quartz & G-Profiles",
-      highlights: [
-        "Handleless G-profile matte sage-green drawers and corner carousels",
-        "Full-height left pantry and built-in appliance tower in light oak",
-        "Continuous under-cabinet LED strip lighting across white subway tile backsplash",
-        "Waterproof under-sink aluminum cladding with clean plumbing cutouts",
-      ],
-      image: PAIRS.kitchenSage.after,
-      imageAlt:
-        "Completed sage green and light oak L-shaped modular kitchen with white quartz counter and tall pantry",
-    },
 
-    // 3. Bedroom #1
+    // 2. Bedroom
     {
-      id: "proj-fluted-master-bedroom",
-      beforeImage: PAIRS.bedroomTeak.before,
+      id: "proj-taupe-backlit-bedroom",
+      beforeImage: PAIRS.bedroomBacklit.before,
       beforeAlt:
-        "Empty bare apartment bedroom with plain walls and electrical switch points prior to furniture",
-      title: "Teak & Cream Master Bedroom Suite",
+        "Empty bedroom wall with pencil layout marks, open electrical switchboxes, and bare concrete floor before furniture work",
+      title: "Cushioned Bed & Backlit Wall Bedroom",
       category: "Residential",
       subType: "Bedroom",
-      location: "[CITY] — Residence",
+      location: "Ahmedabad, Gujarat — Residence",
       year: "2026",
-      area: "210 sq. ft. Master Bedroom",
+      area: "225 sq. ft. Master Bedroom",
       timeline: "3 Weeks",
-      scope: "King Hydraulic Bed, Side Tables & Full Wardrobe",
+      scope: "Storage Bed, Cushioned Headboard, Wall Paneling, LED Shelf, Side Table & Mirror",
       description:
-        "Turnkey master bedroom contracting pairing a solid teak platform bed and tufted headboard with a full-height loft wardrobe.",
+        "Cozy master bedroom built with 18mm plywood, teak wood borders, a soft cushioned headboard, wall paneling with warm LED shelf, and a wall-mounted side table.",
       longDescription:
-        "From an empty bare-walled apartment room, we fabricated and installed a custom teak veneer hydraulic storage bed, cushioned neutral headboard, matching dual-drawer bedside tables, and a wall-to-wall 6-door wardrobe with overhead loft cabinets.",
-      materials: "18mm BWP Plywood, Teak Veneer, Cream Matte Laminate & Hydraulic Channels",
+        "Starting from bare plastered walls and a raw concrete floor, we built a strong 18mm plywood bed with teak wood edges and soft cushioned fabric for the headboard. Behind the bed, we fixed vertical fluted wall panels and made a wooden shelf with warm LED strip light inside. On the side, we mounted a two-drawer floating side table right under the switchboard and fitted a full-length mirror with a wooden frame.",
+      materials: "18mm Waterproof Plywood, Teak Wood Veneer, Soft Cushion Fabric, Matte Laminate, LED Light",
       highlights: [
-        "Hydraulic lift storage bed framed in 18mm plywood and seasoned wood",
-        "Matching bedside drawers aligned directly beneath wall switchboards",
-        "Floor-to-ceiling wardrobe with integrated lofts fitting the niche cleanly",
-        "Hand-finished melamine polish across all exposed teak frames",
+        "Strong 18mm plywood bed frame with teak wood borders and soft suede-feel headboard",
+        "Vertical fluted wall panels with a warm LED-lit wooden display shelf above the bed",
+        "Wall-mounted 2-drawer side table fitted neatly under the room switchboard",
+        "Full-length mirror in a matching wooden frame with wooden ceiling strips",
       ],
-      image: PAIRS.bedroomTeak.after,
+      image: PAIRS.bedroomBacklit.after,
       imageAlt:
-        "Completed master bedroom with teak platform bed, side tables, and floor-to-ceiling wardrobe",
+        "Finished master bedroom with cushioned bed, fluted wall panels, warm LED wooden shelf, side table, and mirror",
       featured: true,
     },
-    // 4. Bedroom #2 (Distinct Luxury Fluted Upholstered Bedroom!)
-    {
-      id: "proj-botanical-accent-suite",
-      beforeImage: PAIRS.bedroomFluted.before,
-      beforeAlt:
-        "Empty master bedroom suite with bare wall outlets, ceiling light junction, and floor-to-ceiling windows prior to fluted bed installation",
-      title: "Fluted Upholstered Luxury Bedroom",
-      category: "Residential",
-      subType: "Bedroom",
-      location: "[CITY] — Penthouse",
-      year: "2025",
-      area: "250 sq. ft. Suite",
-      timeline: "3.5 Weeks",
-      scope: "Fluted Velvet Platform Bed, Floating Nightstands & Drapery Pelmet",
-      description:
-        "Plush contemporary master suite featuring a vertically fluted upholstered king bed frame, floating drawers, and concealed curtain pelmets.",
-      longDescription:
-        "Crafted for understated hotel-grade comfort, this suite centers on a wide vertically fluted upholstered platform bed flanked by clean floating nightstands, brass accent lighting, and full-height recessed curtain pelmets.",
-      materials: "18mm BWP Plywood, Performance Velvet Upholstery, Matte Lacquer & Brass Trim",
-      highlights: [
-        "Custom vertically fluted headboard and wrap-around upholstered bed rail",
-        "Wall-mounted floating nightstands keeping floor space clear",
-        "Concealed ceiling curtain pelmets along full window span",
-        "Matching upholstered ottomans at the foot of the bed",
-      ],
-      image: PAIRS.bedroomFluted.after,
-      imageAlt:
-        "Completed luxury master bedroom with vertically fluted upholstered bed and floating side tables",
-    },
 
-    // 5. Living & TV #1
+    // 3. Living & TV
     {
-      id: "proj-warm-walnut-living",
-      beforeImage: PAIRS.livingFlutedTv.before,
+      id: "proj-teak-marble-tv-console",
+      beforeImage: PAIRS.livingModernTv.before,
       beforeAlt:
-        "Unfurnished living room with bare TV wall and exposed conduit wires prior to woodworking",
-      title: "Fluted Walnut TV Wall & Living Suite",
+        "Empty living room wall with open electrical boxes and hanging wires before TV unit work",
+      title: "Teak Panel, Mirror & Marble-Look TV Unit",
       category: "Residential",
       subType: "Living & TV",
-      location: "[CITY] — 3 BHK Apartment",
+      location: "Ahmedabad, Gujarat — Residence",
       year: "2026",
-      area: "280 sq. ft. Living Area",
+      area: "240 sq. ft. Living & TV Wall",
       timeline: "2.5 Weeks",
-      scope: "Fluted TV Panel, Floating Console, Sofa & Center Table",
+      scope: "Wooden TV Wall Panel, White Marble-Look TV Cabinet, Glass Cupboard & Door Frame",
       description:
-        "Full living room furniture transformation concealing wall wiring behind fluted walnut slats with a floating media console and custom seating.",
+        "Living room TV unit made with plywood and teak wood veneer, a white marble-look TV cabinet, tinted bronze mirror above, and a tall glass cupboard on the side.",
       longDescription:
-        "Working from an empty sunlit apartment lounge with exposed TV wall conduits, our carpenters built a full-height fluted walnut louver backdrop, a four-drawer floating media console, a solid-wood coffee table, and tailored neutral L-seating.",
-      materials: "BWP Plywood, Fluted Walnut Louvers, Solid Timber & Textured Upholstery",
+        "Starting with a bare wall and hanging TV wires, we built a sturdy 18mm plywood frame behind the TV so every power and speaker wire stays hidden inside. We finished the TV wall in warm teak wood veneer and fitted a bronze-tinted mirror panel above with warm LED light along the side edge. Below the TV, we made a white marble-look laminate cabinet on black metal legs, and added a tall glass-door storage cupboard and matching wood door frame on the left.",
+      materials: "18mm Plywood, Teak Wood Veneer, White Marble-Look Laminate, Bronze Tinted Mirror & Glass",
       highlights: [
-        "100% concealed TV power, HDMI, and router wiring behind fluted panel",
-        "Floating 4-drawer console keeping floor tiles clear for easy cleaning",
-        "Custom L-shaped sofa and solid walnut center table sized for circulation",
-        "Delivered and handed over cleanly in 18 days",
+        "All TV, speaker, and power wires are hidden neatly inside the wooden back panel",
+        "Low TV cabinet finished in white marble-look laminate with brass knobs and metal legs",
+        "Warm teak wood TV backdrop topped with a bronze-tinted mirror and warm side LED light",
+        "Tall wooden storage cupboard with dark glass doors and matching room door frame",
       ],
-      image: PAIRS.livingFlutedTv.after,
+      image: PAIRS.livingModernTv.after,
       imageAlt:
-        "Completed living room with fluted walnut TV console, sofa seating, and solid wood coffee table",
+        "Finished living room TV unit with teak wood wall, bronze mirror top, white marble-look cabinet, and side glass cupboard",
       featured: true,
     },
-    // 6. Living & TV #2 (Distinct Scandinavian Living & Turned Wood Tables!)
-    {
-      id: "proj-sculptural-living-lounge",
-      beforeImage: PAIRS.livingScandi.before,
-      beforeAlt:
-        "Empty sunlit living room with plain back wall, contractor pencil layout lines, and bare tiled floor prior to furniture placement",
-      title: "Scandinavian Living & Solid Wood Tables",
-      category: "Residential",
-      subType: "Living & TV",
-      location: "[CITY] — Residence",
-      year: "2025",
-      area: "310 sq. ft. Lounge",
-      timeline: "3 Weeks",
-      scope: "Turned Solid Wood Coffee Tables, Sectional Sofa & Media Storage",
-      description:
-        "Airy Scandinavian-inspired living lounge outfitted with sculpted turned solid-wood coffee tables, tailored sectional sofa, and woven rug.",
-      longDescription:
-        "Built for a bright corner lounge, featuring handcrafted turned-wood drum coffee tables, deep breathable linen-upholstered sectional seating, and minimalist wall framing that preserves open daylight.",
-      materials: "Seasoned Solid Ash & Teak Wood, BWP Ply Framing & Woven Linen Fabric",
-      highlights: [
-        "Hand-turned solid wood round coffee tables with smooth rounded edges",
-        "Deep modular sectional sofa sized cleanly to window clearances",
-        "Low-glare matte wood finish highlighting natural timber rings",
-        "Kid-friendly chamfered edges and stain-guarded upholstery",
-      ],
-      image: PAIRS.livingScandi.after,
-      imageAlt:
-        "Bright living room featuring sculpted round solid wood coffee tables and sectional lounge sofa",
-    },
 
-    // 7. Wardrobe #1
+    // 4. Wardrobe
     {
-      id: "proj-teak-minimalist-wardrobe",
-      beforeImage: PAIRS.wardrobeSliding.before,
+      id: "proj-greige-fluted-wardrobe",
+      beforeImage: PAIRS.wardrobeGreigeFluted.before,
       beforeAlt:
-        "Bare bedroom recess with pencil measurement markings and exposed concrete loft beam before wardrobe",
-      title: "Sliding Teak & Glass Wardrobe Wall",
+        "Empty bedroom corner wall with pencil marks and open switchboxes before wardrobe work",
+      title: "Full-Height Matte Grey & Ribbed-Band Wardrobe",
       category: "Residential",
       subType: "Wardrobe",
-      location: "[CITY] — Apartment",
-      year: "2025",
-      area: "11-ft Bedroom Wall",
-      timeline: "2 Weeks",
-      scope: "Sliding Wardrobe, Overhead Loft & Dressing Console",
+      location: "Ahmedabad, Gujarat — Residence",
+      year: "2026",
+      area: "Full-Height Bedroom Wall",
+      timeline: "2.5 Weeks",
+      scope: "4-Door Full-Height Wardrobe, Ribbed Center Design, Ceiling Wood Strips & Door Frame",
       description:
-        "Custom sliding wardrobe and built-in dressing corner engineered directly into a bare concrete loft recess with pencil-marked precision.",
+        "Floor-to-ceiling 4-door wardrobe made from 18mm plywood with matte grey-beige laminate, a ribbed middle design line, black handles, and wooden ceiling strips.",
       longDescription:
-        "Measured right onto the bare plastered wall and raw concrete loft slab, we boxed the niche cleanly in teak laminate, installed smooth heavy-duty sliding doors with frosted glass center bands, built 8 overhead loft shutters, and added a floating dressing mirror console.",
-      materials: "18mm Calibrated Plywood, Teak Wood Laminate, Frosted Glass & Aluminum Channels",
+        "We measured the bare wall niche and marked the layout in pencil before building the wardrobe box out of strong 18mm waterproof plywood. All four tall doors are covered in smooth matte grey-beige laminate with a neat horizontal ribbed strip across the middle and slim black handles. We cut the side panel cleanly to fit the wall switchboard, added soft-close hinges, and finished the ceiling above with warm wooden strips and spotlights.",
+      materials: "18mm Waterproof Plywood, Matte Laminate, Ribbed Wood Trim, Teak Veneer & Soft-Close Hinges",
       highlights: [
-        "Clean boxing and framing around raw concrete loft ledge",
-        "Smooth-glide sliding doors saving bedroom floor clearance",
-        "Built-in right-side dressing mirror with floating drawer and socket cutout",
-        "Full-width overhead loft storage for seasonal luggage",
+        "Made with 18mm waterproof plywood from floor to ceiling for maximum clothes storage",
+        "Clean ribbed wood band running straight across all four doors with slim black handles",
+        "Soft-close hinges on every door so shutters close gently without banging",
+        "Side switchboard fitted cleanly into the wardrobe side with matching wooden ceiling strips",
       ],
-      image: PAIRS.wardrobeSliding.after,
+      image: PAIRS.wardrobeGreigeFluted.after,
       imageAlt:
-        "Completed sliding teak wardrobe with frosted glass inserts, loft cabinets, and dressing desk",
+        "Finished floor-to-ceiling 4-door matte grey-beige wardrobe with ribbed middle band, black handles, and wooden ceiling strips",
       featured: true,
     },
-    // 8. Wardrobe #2 (Distinct Natural Solid Teak Hinged Cabinet!)
-    {
-      id: "proj-wardrobe-dressing-niche",
-      beforeImage: PAIRS.wardrobeMinimalTeak.before,
-      beforeAlt:
-        "Bare plastered bedroom wall niche with carpenter pencil layout lines prior to installing the natural teak wardrobe",
-      title: "Natural Teak Minimalist Wardrobe",
-      category: "Residential",
-      subType: "Wardrobe",
-      location: "[CITY] — Bungalow",
-      year: "2025",
-      area: "Guest Bedroom Storage",
-      timeline: "2 Weeks",
-      scope: "Hinged Teak Veneer Wardrobe & Recessed Finger Pulls",
-      description:
-        "Warm minimalist hinged wardrobe crafted in matched natural teak veneer with recessed solid-wood finger pulls and soft-close hardware.",
-      longDescription:
-        "Crafted for a heritage-style bedroom, this freestanding/built-in double wardrobe highlights continuous horizontal teak grain, recessed chamfered wooden pulls, and custom internal saree/blazer drawers.",
-      materials: "18mm BWP Plywood, Natural Burmese Teak Veneer & Soft-Close Hinges",
-      highlights: [
-        "Recessed solid teak handles keeping the facade flush and handle-free",
-        "Velvet-lined jewelry & watch drawer with hidden safe compartment",
-        "Anti-warp door straighteners built into full-height shutters",
-        "Hand-rubbed matte melamine finish protecting natural wood grain",
-      ],
-      image: PAIRS.wardrobeMinimalTeak.after,
-      imageAlt:
-        "Completed natural teak veneer minimalist hinged wardrobe with recessed handles",
-    },
 
-    // 9. Office #1
+    // 5. Office
     {
       id: "proj-executive-office-studio",
       beforeImage: PAIRS.officeWorkstations.before,
       beforeAlt:
-        "Bare commercial concrete office shell with exposed floor conduit boxes prior to workstations",
-      title: "Corporate Workstations & Glass Cabin",
+        "Empty concrete office hall with floor wire boxes before office furniture work",
+      title: "Office Desks, Storage Wall & Glass Cabin",
       category: "Commercial",
       subType: "Office",
-      location: "[CITY] — Corporate Tower",
+      location: "Ahmedabad, Gujarat — Corporate Tower",
       year: "2026",
       area: "1,800 sq. ft. Office",
       timeline: "4 Weeks",
-      scope: "Modular Workstations, Storage Wall & Wood-Framed Cabin",
+      scope: "Staff Work Desks, Full Wall Storage Cupboards & Wooden-Frame Glass Cabin",
       description:
-        "Complete commercial fit-out turning a raw concrete shell into an organized corporate floorplate with walnut workstations and a glass MD cabin.",
+        "Complete office woodwork turning an empty concrete hall into clean staff desks, wall storage cupboards, and a strong glass manager cabin.",
       longDescription:
-        "Starting from bare screed flooring, raw concrete pillars, and floor-level power conduits, our team executed modular white-and-walnut desk bays, concealed raceway cabling, a full-length wall storage credenza, and a timber-framed toughened-glass manager cabin.",
-      materials: "Commercial Plywood, Walnut & Frost Laminate, Powder-Coated Steel & Toughened Glass",
+        "Starting from a bare cement floor with open floor wire boxes, we built rows of staff work desks using heavy-duty commercial plywood with white and walnut-wood laminates on powder-coated steel legs. Every computer and power wire runs hidden inside desk channels directly from the floor boxes. Along the wall we built full storage cupboards for files, and around the pillar we built a quiet manager cabin using walnut wood frames and thick toughened glass.",
+      materials: "Commercial Plywood, White & Walnut Laminate, Steel Desk Legs & Thick Toughened Glass",
       highlights: [
-        "Concealed power and LAN wiring routed directly from floor conduit boxes",
-        "Walnut-framed toughened glass executive cabin around existing column",
-        "Full-wall overhead and base document storage credenza cabinetry",
-        "Lockable under-desk drawer pedestals for every workstation seat",
+        "Built from commercial plywood and steel frames with hidden channels for computer and power wires",
+        "Manager cabin framed in walnut-finish wood with thick toughened glass for quiet meetings",
+        "Full wall of upper and lower cupboards for neat office file storage",
+        "Lockable under-desk drawer units fitted at every staff seat",
       ],
       image: PAIRS.officeWorkstations.after,
       imageAlt:
-        "Completed corporate office with walnut workstations, wall credenzas, and timber-framed glass cabin",
+        "Finished office with walnut and white work desks, wall cupboards, and glass manager cabin",
       featured: true,
     },
-    // 10. Office / Reception #2 (Distinct Dark Glass Corridor & Lounge Credenza!)
+
+    // 6. Reception
     {
       id: "proj-corporate-workstation-bay",
       beforeImage: PAIRS.officeCorridor.before,
       beforeAlt:
-        "Bare commercial concrete office floorplate with raw pillars and drywall partitions before walnut credenza and glass cabin install",
-      title: "Corporate Corridor & Credenza Bay",
+        "Empty concrete office passage with raw pillars and walls before wooden storage and glass cabin work",
+      title: "Office Passage Storage & Glass Meeting Rooms",
       category: "Commercial",
       subType: "Reception",
-      location: "[CITY] — Business Park",
+      location: "Ahmedabad, Gujarat — Business Park",
       year: "2026",
       area: "2,400 sq. ft. Floor",
       timeline: "4.5 Weeks",
-      scope: "Low Walnut Credenzas, Pantry Built-Ins & Framed Glass Cabins",
+      scope: "Passage Wooden Storage Cabinets, Coffee Pantry Unit & Black-Frame Glass Cabins",
       description:
-        "Sleek corporate lobby corridor and reception lounge featuring custom low oak/walnut credenzas, matte-black glass cabins, and pantry unit.",
+        "Clean office passage and reception area built with low walnut-wood storage cabinets, a built-in coffee pantry unit, and black-framed glass meeting rooms.",
       longDescription:
-        "Transforming an open commercial floorplate into a structured multi-team office with integrated corridor storage credenzas, built-in coffee/pantry cabinetry, and acoustic framed glass cabins.",
-      materials: "Commercial Plywood, Walnut Veneer, Matte Black Aluminum & Toughened Glass",
+        "We turned an empty commercial office floor into a tidy workspace by building long low storage cabinets along the passage using commercial plywood and natural walnut veneer. At the end of the passage we built a neat pantry cabinet to fit the fridge and coffee machine, and installed matte-black aluminum and toughened glass partitions for the meeting rooms.",
+      materials: "Commercial Plywood, Walnut Wood Veneer, Matte Black Aluminum Frames & Toughened Glass",
       highlights: [
-        "Custom low open-and-closed walnut credenzas along reception corridor",
-        "Integrated matte-black glass meeting rooms with acoustic seals",
-        "Built-in office pantry cabinetry housing refrigerator and coffee station",
-        "Delivered on schedule ahead of company move-in",
+        "Long open-and-closed walnut wood storage cabinets built along the main passage",
+        "Toughened glass meeting rooms with matte-black frames to reduce outside noise",
+        "Built-in office pantry unit made to fit the refrigerator and coffee maker neatly",
+        "Completed cleanly and handed over on time before the team moved in",
       ],
       image: PAIRS.officeCorridor.after,
       imageAlt:
-        "Completed corporate office corridor with custom wooden credenza storage and glass cabins",
+        "Finished office passage with low walnut wood storage cabinets and black-framed glass cabins",
     },
 
-    // 11. Cafe & Restaurant #1
+    // 7. Cafe & Restaurant #1
     {
       id: "proj-artisan-roastery-cafe",
       beforeImage: PAIRS.cafeRoastery.before,
       beforeAlt:
-        "Empty bare cement-plastered commercial shell with exposed plumbing and coiled ceiling wires",
-      title: "Slatted Timber Cafe & Roastery",
+        "Empty cement cafe room with open water pipes and hanging ceiling wires before woodwork",
+      title: "Wood-Slatted Cafe & Coffee Counter",
       category: "Commercial",
       subType: "Cafe & Restaurant",
-      location: "[CITY] — High Street",
+      location: "Ahmedabad, Gujarat — High Street",
       year: "2025",
       area: "1,400 sq. ft. Cafe",
       timeline: "4 Weeks",
-      scope: "Barista Counter, Leatherette Booths, Slatted Wall & Tables",
+      scope: "Coffee Service Counter, Cushioned Booth Seats, Wood Wall Strips & Dining Tables",
       description:
-        "Full hospitality transformation converting a raw cement shell into a warm wood-slatted cafe with custom counter and booth seating.",
+        "Warm cafe interior made from solid wood, waterproof plywood, and cushioned leatherette seating, turning a bare cement shop into a welcoming coffee spot.",
       longDescription:
-        "From raw cement walls, bare concrete floors, exposed plumbing pipes, and dangling pendant wires, we crafted vertical timber wall slats, deep tufted leatherette banquette seating, solid-wood dining tables, and a slatted barista service counter.",
-      materials: "Seasoned Solid Wood, BWP Marine Ply, Waterproof Matte PU & Commercial Leatherette",
+        "Starting from raw cement walls, bare floors, and open plumbing pipes, we built the main coffee counter right over the water lines using waterproof marine plywood and vertical wood strips. Along the walls we fixed tall wooden slat panels, made cushioned leatherette corner sofa booths with soft foam, and crafted solid-wood cafe tables sealed with waterproof matte polish for daily spills.",
+      materials: "Solid Wood, Waterproof Marine Plywood, Waterproof Matte Polish & Easy-Wipe Leatherette",
       highlights: [
-        "Custom slatted wood barista counter built over floor plumbing points",
-        "Full-length vertical timber wall slats creating acoustic warmth",
-        "Tufted commercial leatherette corner booth seating and solid-wood chairs",
-        "PU-sealed tabletops engineered for continuous daily hospitality use",
+        "Coffee counter built from waterproof plywood and wood strips over floor water pipes",
+        "Floor-to-ceiling wooden wall strips that give the cafe a warm look and softer sound",
+        "Comfortable cushioned leatherette sofa booths and sturdy solid-wood chairs",
+        "Tabletops sealed with waterproof matte polish so coffee spills wipe off easily",
       ],
       image: PAIRS.cafeRoastery.after,
       imageAlt:
-        "Completed cafe interior with slatted wood wall, leather booth seating, solid wood tables, and counter",
+        "Finished cafe with wooden wall strips, cushioned booth seating, solid wood tables, and coffee counter",
       featured: true,
     },
-    // 12. Cafe & Restaurant #2 (Distinct Upscale Wood-Slat Fine Dining!)
+
+    // 8. Cafe & Restaurant #2
     {
       id: "proj-fine-dine-bistro",
       beforeImage: PAIRS.restaurantFineDine.before,
       beforeAlt:
-        "Empty raw concrete restaurant hall with unfinished columns and hanging ceiling wires prior to fine-dining woodworking",
-      title: "Signature Wood-Slat Fine Dining",
+        "Empty concrete restaurant hall with unfinished pillars and hanging wires before interior woodwork",
+      title: "Wood-Slat Dining Hall & Booth Seating",
       category: "Commercial",
       subType: "Cafe & Restaurant",
-      location: "[CITY] — Commercial Hub",
+      location: "Ahmedabad, Gujarat — Commercial Hub",
       year: "2025",
       area: "2,200 sq. ft. Restaurant",
       timeline: "5 Weeks",
-      scope: "Architectural Timber Screens, Tufted Booths & Dining Tables",
+      scope: "Tall Wood Partition Screens, Cushioned Sofa Booths & Heavy Dining Tables",
       description:
-        "Upscale fine-dining interior crafted with towering vertical timber screens, deep black tufted leather booths, and custom dining tables.",
+        "Family dining restaurant built with tall wooden divider screens, soft black leatherette sofa booths, and strong scratch-proof dining tables.",
       longDescription:
-        "Executed for a high-volume evening dining room, featuring double-height vertical wooden slat dividers, tailored commercial leather booth seating, weighted solid-top tables, and backlit bar display cabinetry.",
-      materials: "Teak Veneer Slats, BWP Marine Ply, High-Density Foam & Commercial Leatherette",
+        "Made for busy daily restaurant service, we built tall vertical wooden slat screens out of plywood and teak veneer to divide the dining hall into cozy sections. Along the walls we made deep cushioned sofa booths with high-density foam and stain-proof black leatherette, paired with heavy-base solid-wood tables, a welcome counter, and waiter cutlery stations.",
+      materials: "Teak Wood Veneer, Waterproof Plywood, High-Density Foam & Easy-Clean Leatherette",
       highlights: [
-        "Floor-to-ceiling vertical wooden slat screens creating intimate dining zones",
-        "Custom black tufted perimeter booths engineered for commercial durability",
-        "Wobble-free weighted table bases with scratch-resistant timber tops",
-        "Integrated host podium and concealed waiter cutlery stations",
+        "Tall wooden slat divider screens creating cozy seating corners across the hall",
+        "Deep black cushioned sofa booths made with strong foam and easy-clean leatherette",
+        "Heavy weighted table bases with scratch-resistant wooden tops that do not wobble",
+        "Matching welcome desk at the entrance and hidden waiter cutlery storage units",
       ],
       image: PAIRS.restaurantFineDine.after,
       imageAlt:
-        "Completed upscale fine dining restaurant with vertical wood slat screens and black booth seating",
+        "Finished dining restaurant with tall wooden slat screens, black cushioned booths, and wooden tables",
     },
   ];
 
