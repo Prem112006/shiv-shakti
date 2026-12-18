@@ -82,13 +82,13 @@ window.ShivShaktiData = (() => {
       id: "modular-kitchen",
       beforeImage: PAIRS.kitchenCharcoal.before,
       beforeAlt:
-        "Empty cement kitchen wall with pencil marks, electrical points, and water pipes before kitchen work",
+        "Empty L-shaped cement kitchen wall with pencil layout marks, electrical boxes, and water pipes before kitchen work",
       name: "Modular Kitchen",
       category: "Residential",
       description:
-        "Waterproof marine plywood kitchens with handle-free grey drawers, white quartz counters, black glass & terracotta cabinets, and LED loft lighting.",
+        "L-shaped waterproof marine plywood kitchens with handle-free grey drawers, white quartz counters, black glass & terracotta cabinets, and warm LED lighting.",
       longDescription:
-        "Built from bare cement walls and open plumbing lines for daily Indian cooking, we make strong waterproof marine plywood bottom boxes with smooth handle-free grey drawers. We pair them with easy-to-clean white quartz stone counters, under-mount sinks, black glass and terracotta upper cabinets, and bright LED light strips under the overhead lofts.",
+        "Built from bare L-shaped cement walls and open plumbing lines for daily Indian cooking, we make strong waterproof marine plywood bottom boxes with smooth handle-free grey drawers. We pair them with an easy-to-clean white L-shaped quartz stone counter, under-mount sink, black glass and terracotta upper cabinets, and bright LED light strips under the cabinets and lofts.",
       idealFor: "New Apartments, Independent Homes, Kitchen Renovations",
       timeline: "3 – 5 Weeks",
       materials: {
@@ -99,12 +99,12 @@ window.ShivShaktiData = (() => {
       highlights: [
         "Waterproof marine plywood cabinets that stay safe from water, steam, and spills",
         "Handle-free matte drawers with soft-close channels that close quietly",
-        "White quartz stone counters with sleek sinks, tall pantry towers, and corner racks",
-        "Bright LED strip lights fitted under upper cabinets for clear cooking visibility",
+        "White L-shaped quartz stone counter with sleek sink, corner storage, and upper lofts",
+        "Bright LED strip lights fitted under upper cabinets and lofts for clear cooking visibility",
       ],
       image: PAIRS.kitchenCharcoal.after,
       imageAlt:
-        "Finished modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
+        "Finished L-shaped modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
     },
     {
       id: "wardrobes",
@@ -340,29 +340,29 @@ window.ShivShaktiData = (() => {
       id: "proj-charcoal-terracotta-kitchen",
       beforeImage: PAIRS.kitchenCharcoal.before,
       beforeAlt:
-        "Empty cement kitchen wall with pencil marks, electrical points, and water pipes before kitchen work",
-      title: "Charcoal, Terracotta & Black Glass Kitchen",
+        "Empty L-shaped cement kitchen wall with pencil layout marks, electrical boxes, and water pipes before kitchen work",
+      title: "L-Shaped Charcoal, Terracotta & Black Glass Kitchen",
       category: "Residential",
       subType: "Kitchen",
       location: "Ahmedabad, Gujarat — Residence",
       year: "2026",
-      area: "155 sq. ft. Kitchen",
+      area: "155 sq. ft. L-Kitchen",
       timeline: "3.5 Weeks",
-      scope: "Lower Cabinets, White Quartz Counter, Upper Glass Cabinets & Overhead Lofts",
+      scope: "L-Shaped Lower Drawers, White Quartz Counter, Black Glass & Terracotta Cabinets",
       description:
-        "Modern modular kitchen made with waterproof plywood, handle-free grey drawers, white quartz counter, and black glass with terracotta upper cabinets.",
+        "L-shaped modular kitchen made with waterproof plywood, handle-free grey drawers, white quartz counter, and black glass with terracotta upper cabinets.",
       longDescription:
-        "We started with a bare cement wall, open water pipes, and electrical points. First, we built strong waterproof marine plywood boxes for the bottom cabinets and fitted smooth soft-close drawers with matte grey laminate. Next, we installed a white quartz stone counter with a black sink and copper tap. On the upper wall, we made black glass and terracotta-colour cabinets, topped with grey loft storage and an LED light strip underneath.",
+        "We started with a bare L-shaped cement wall, open water pipes, and electrical points. First, we built strong waterproof marine plywood boxes for the bottom cabinets and fitted smooth soft-close drawers with matte grey laminate. Next, we installed a white L-shaped quartz stone counter with a black sink and copper tap. On the upper walls, we made matte grey, black glass, and terracotta-colour cabinets with bright LED strip lights underneath.",
       materials: "Waterproof Marine Plywood, Matte Grey & Terracotta Laminate, Black Glass, White Quartz Stone",
       highlights: [
         "Built with waterproof marine plywood so water and steam do not damage the cabinets",
         "Handle-free grey lower drawers with smooth soft-close channels that shut quietly",
-        "Easy-to-clean white quartz counter with a black sink and copper tap",
-        "Black glass and terracotta upper cabinets with bright LED strip lighting under the loft",
+        "Easy-to-clean white L-shaped quartz counter with a black sink and copper tap",
+        "Matte grey, black glass, and terracotta upper cabinets with bright under-cabinet LED strips",
       ],
       image: PAIRS.kitchenCharcoal.after,
       imageAlt:
-        "Finished modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
+        "Finished L-shaped modular kitchen with grey lower drawers, white quartz counter, copper tap, and black glass with terracotta upper cabinets",
       featured: true,
     },
 
